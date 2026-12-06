@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Swytch Studio">
+  <title>Swytch Studio</title>
+  <!-- Four 45° parallelograms on a 4×4 grid (100u). Two chevrons stack into the S. -->
+  <g fill="#FF6B1A">
+    <path d="M200 0H300V100H100Z"/>
+    <path d="M0 100H100L200 200H0Z"/>
+    <path d="M200 200H400V300H300Z"/>
+    <path d="M100 300H300L200 400H100Z"/>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+/* Swytch loader. Shown only when html has .sw-loading (set by the head script), so no-JS
+   visitors and crawlers get the page straight away. Animates transform/opacity only.
+   Sizes are set from JS as an exact multiple of the header logo, so the brand can fly
+   into the header with one scale + translate. */
+#sw-loader{display:none}
+html.sw-loading{overflow:hidden}
+html.sw-loading #sw-loader,html.sw-leaving #sw-loader{display:block}
+#sw-loader{
+  --e-out:cubic-bezier(.16,1,.3,1);
+  --e-io:cubic-bezier(.65,0,.35,1);
+  position:fixed;inset:0;z-index:2147483000;pointer-events:none;color:#1D1D1F;
+}
+/* paper: off-white with a faint grain (tile generated in loader.js) */
+#sw-loader{--swl-paper:#F6F4EF}
+.swl-bg,.swl-sheet{position:absolute;inset:0;background:var(--swl-paper) var(--swl-grain,none)}
+/* the two halves sit under the full sheet until the tear; clip-paths come from loader.js */
+.swl-half{position:absolute;inset:0;will-change:transform}
+.swl-top{transform-origin:100% 70%;filter:drop-shadow(0 16px 26px rgba(29,29,31,.20))}
+.swl-bot{transform-origin:100% 60%;filter:drop-shadow(0 -16px 26px rgba(29,29,31,.20))}
+.swl-fiber{position:absolute;inset:0;background:#FFFFFF}
+.swl-crack{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.swl-crack path{fill:none;stroke:#1D1D1F;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+
+/* brand: mark + wordmark, centred; same face/weight/tracking as the header logo */
+.swl-brand{position:absolute;left:50%;top:50%;display:flex;align-items:center;
+  gap:var(--swl-gap,24px);transform:var(--swl-start,translate(-50%,-50%));transform-origin:0 0;
+  font-family:var(--f-display,'Bricolage Grotesque',system-ui,sans-serif);
+  font-size:var(--swl-fs,48px);font-weight:var(--swl-fw,800);letter-spacing:var(--swl-ls,-.9px);
+  font-variation-settings:'opsz' 16;line-height:1;white-space:pre;will-change:transform}
+.swl-mark{width:var(--swl-mw,72px);height:var(--swl-mw,72px);overflow:visible;flex:none}
+.swl-mark path{fill:#FF6B1A;opacity:0;transform-box:fill-box;transform-origin:center}
+.swl-mark .p1,.swl-mark .p3{transform:translate3d(60%,0,0)}
+.swl-mark .p2,.swl-mark .p4{transform:translate3d(-60%,0,0)}
+/* each piece arrives on its own beat (timings mirrored in loader.js) */
+#sw-loader.is-forming .swl-mark path{opacity:1;transform:none;
+  transition:transform 900ms var(--e-out),opacity 600ms ease-out}
+#sw-loader.is-forming .swl-mark .p2{transition-delay:380ms}
+#sw-loader.is-forming .swl-mark .p3{transition-delay:760ms}
+#sw-loader.is-forming .swl-mark .p4{transition-delay:1140ms}
+
+.swl-w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em 0 .16em;margin:-.12em 0 -.16em}
+.swl-w>span{display:inline-block;transform:translate3d(0,115%,0)}
+#sw-loader.is-word .swl-w>span{transform:none;transition:transform 900ms var(--e-out)}
+#sw-loader.is-word .swl-w+.swl-w>span{transition-delay:120ms}
+
+
+/* exit: a crack runs across, the paper tears open slowly, the brand glides into the header */
+html.sw-tearing #sw-loader .swl-crack path{stroke-dashoffset:0!important;transition:stroke-dashoffset var(--swl-crack-ms,650ms) cubic-bezier(.45,0,.2,1)}
+html.sw-leaving #sw-loader .swl-bg{visibility:hidden}
+html.sw-leaving #sw-loader .swl-crack{opacity:0;transition:opacity 250ms linear var(--swl-crack-ms,400ms)}
+/* two-beat rip: the paper strains open a little, then is pulled apart, peeling from the left */
+html.sw-leaving #sw-loader .swl-top{animation:swl-rip-top var(--swl-tear-ms,1800ms) linear forwards}
+@keyframes swl-rip-top{
+  0%{transform:none;animation-timing-function:cubic-bezier(.3,0,.2,1)}
+  22%{transform:translate3d(0,-18px,0) rotate(-.9deg);animation-timing-function:cubic-bezier(.7,0,.25,1)}
+  100%{transform:var(--swl-top-out)}}
+html.sw-leaving #sw-loader .swl-bot{animation:swl-rip-bot var(--swl-tear-ms,1800ms) linear forwards}
+@keyframes swl-rip-bot{
+  0%{transform:none;animation-timing-function:cubic-bezier(.3,0,.2,1)}
+  22%{transform:translate3d(0,16px,0) rotate(.8deg);animation-timing-function:cubic-bezier(.7,0,.25,1)}
+  100%{transform:var(--swl-bot-out)}}
+/* the brand rides the same two beats as the paper: strain with the top half, then glide home */
+html.sw-leaving #sw-loader .swl-brand{animation:swl-fly var(--swl-tear-ms,1800ms) linear forwards}
+@keyframes swl-fly{
+  0%{transform:var(--swl-start);animation-timing-function:cubic-bezier(.3,0,.2,1)}
+  22%{transform:var(--swl-nudge);animation-timing-function:cubic-bezier(.7,0,.25,1)}
+  100%{transform:var(--swl-fly);color:var(--swl-text-to,#1D1D1F)}}
+/* the mark takes on the header's colour as it lands (ink over the orange hero) */
+html.sw-leaving #sw-loader .swl-mark path{animation:swl-ink var(--swl-tear-ms,1800ms) cubic-bezier(.7,0,.25,1) forwards}
+@keyframes swl-ink{to{fill:var(--swl-mark-to,#FF6B1A)}}
+html.sw-loading [data-swl-target],html.sw-leaving [data-swl-target]{opacity:0}
+
+/* hero waits behind the screen, then rises as it lifts */
+html.sw-loading #hero [data-anim]{opacity:0!important;transform:translate3d(0,32px,0)!important;transition:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .swl-mark path,.swl-w>span{transform:none!important;transition:opacity 300ms linear!important}
+  html.sw-leaving #sw-loader{opacity:0;transition:opacity 300ms linear}
+  html.sw-leaving #sw-loader .swl-brand,html.sw-leaving #sw-loader .swl-half{transform:none!important;transition:none!important;animation:none!important}
+}
