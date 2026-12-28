@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Swytch Studio services — content creation, performance marketing, website design & development, AI solutions, influencer marketing, martech and custom tech for growing brands.">
+<meta name="description" content="Brand strategy, content, influencer and performance marketing, websites, apps, CRM and automation. Eight services from one Mumbai team.">
 <!-- Open Graph -->
 <meta property="og:site_name" content="Swytch Studio">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Swytch Studio: Creative | AI | Marketing | Tech">
-<meta property="og:description" content="Mumbai-based creative, AI and marketing studio helping fashion, D2C and retail brands scale through branding, Shopify, content and technology.">
+<meta property="og:title" content="Marketing and Technology Services in Mumbai | Swytch Studio">
+<meta property="og:description" content="Brand strategy, content, influencer and performance marketing, websites, apps, CRM and automation. Eight services from one Mumbai team.">
 <link rel="canonical" href="https://www.swytch.studio/services">
 <meta property="og:url" content="https://www.swytch.studio/services">
 <meta property="og:image" content="https://www.swytch.studio/Swytch%20official%20logo-02%201.png">
@@ -16,10 +16,10 @@
 <meta property="og:image:height" content="630">
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Swytch Studio: Creative | AI | Marketing | Tech">
-<meta name="twitter:description" content="Mumbai-based creative, AI and marketing studio helping fashion, D2C and retail brands scale through branding, Shopify, content and technology.">
+<meta name="twitter:title" content="Marketing and Technology Services in Mumbai | Swytch Studio">
+<meta name="twitter:description" content="Brand strategy, content, influencer and performance marketing, websites, apps, CRM and automation. Eight services from one Mumbai team.">
 <meta name="twitter:image" content="https://www.swytch.studio/Swytch%20official%20logo-02%201.png">
-<title>Services — Swytch Studio</title>
+<title>Marketing and Technology Services in Mumbai | Swytch Studio</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 :root{
@@ -46,53 +46,159 @@ section{padding:clamp(60px,8vw,120px) var(--sp);}
 [data-delay="1"]{transition-delay:.1s!important;}[data-delay="2"]{transition-delay:.2s!important;}
 [data-delay="3"]{transition-delay:.3s!important;}[data-delay="4"]{transition-delay:.4s!important;}
 
-/* ══ 1. SCROLL-DRIVEN STICKY FEATURE REVEAL ══════════════════════════ */
-#features{padding:0;background:var(--c-bg);}
-.features-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;gap:0;position:relative;}
-/* Sticky left nav */
-.features-nav{position:sticky;top:80px;height:calc(100vh - 100px);padding:clamp(40px,6vw,80px) 40px clamp(40px,6vw,80px) var(--sp);display:flex;flex-direction:column;justify-content:center;gap:0;border-right:0.5px solid var(--c-rule);}
-.fn-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--c-orange);text-transform:uppercase;margin-bottom:32px;}
-.fn-headline{font-size:clamp(28px,3.5vw,42px);font-weight:800;letter-spacing:-1.5px;line-height:1.06;color:var(--c-ink);margin-bottom:40px;}
-.fn-items{display:flex;flex-direction:column;gap:0;}
-.fn-item{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:0.5px solid var(--c-rule);cursor:pointer;transition:all .2s;}
-.fn-item:last-child{border-bottom:none;}
-.fn-item-dot{width:7px;height:7px;border-radius:50%;background:var(--c-rule);transition:background .3s,transform .3s;flex-shrink:0;}
-.fn-item.active .fn-item-dot{background:var(--c-orange);transform:scale(1.5);}
-.fn-item-name{font-size:14px;font-weight:500;color:var(--c-muted);transition:color .2s;}
-.fn-item.active .fn-item-name{color:var(--c-ink);font-weight:600;}
-/* Notification-stack content panels */
-.features-panels{padding:clamp(40px,6vw,80px) 0 clamp(40px,6vw,80px) 48px;position:relative;min-height:900px;display:flex;align-items:flex-start;}
-.feature-panel{
-  position:absolute;top:clamp(40px,6vw,80px);left:48px;right:0;
-  padding:0;
-  transform-origin:top center;
-  transition:transform .38s cubic-bezier(.16,1,.3,1),opacity .34s cubic-bezier(.16,1,.3,1),filter .34s ease-out;
-  will-change:transform,opacity,filter;
-}
-/* Notification stack — data-stack=0 is the active card on top; higher = further behind */
-.feature-panel[data-stack="0"]{transform:translateY(0) scale(1);opacity:1;z-index:20;filter:none;pointer-events:auto;}
-.feature-panel[data-stack="0"] .fp-card{box-shadow:0 30px 70px -20px rgba(15,15,20,.20),0 6px 18px -6px rgba(15,15,20,.10);}
-.feature-panel[data-stack="1"]{transform:translateY(36px) scale(.955);opacity:.75;z-index:19;filter:none;pointer-events:none;}
-.feature-panel[data-stack="2"]{transform:translateY(66px) scale(.915);opacity:.45;z-index:18;filter:blur(.3px);pointer-events:none;}
-.feature-panel[data-stack="3"]{transform:translateY(90px) scale(.88);opacity:.22;z-index:17;filter:blur(.6px);pointer-events:none;}
-.feature-panel:not([data-stack="0"]):not([data-stack="1"]):not([data-stack="2"]):not([data-stack="3"]){transform:translateY(108px) scale(.86);opacity:0;z-index:1;filter:blur(1px);pointer-events:none;}
-.fp-card{background:var(--c-bg2);border:0.5px solid var(--c-rule);border-radius:var(--r-2xl);padding:48px 44px;width:100%;position:relative;overflow:hidden;box-shadow:0 20px 50px -20px rgba(15,15,20,.12),0 4px 12px -4px rgba(15,15,20,.06);transition:box-shadow .34s cubic-bezier(.16,1,.3,1);}
-.fp-card::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,107,26,.07),transparent 70%);pointer-events:none;}
-.fp-num{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--c-orange);margin-bottom:16px;}
-.fp-title{font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-1px;color:var(--c-ink);margin-bottom:16px;line-height:1.1;}
-.fp-sub{font-size:15px;color:var(--c-sub);line-height:1.7;margin-bottom:32px;}
+/* ══ 1. SERVICES: STICKY TAB RAIL + NORMAL-FLOW BLOCKS ═══════════════ */
+#features{padding:0;background:var(--c-bg);--ease:cubic-bezier(.22,1,.36,1);}
+.svc-head{max-width:1200px;margin:0 auto;padding:clamp(28px,3.4vw,48px) var(--sp) 0;}
+.fn-eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--c-orange);text-transform:uppercase;margin-bottom:14px;}
+.fn-headline{font-size:clamp(34px,4.1vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.06;color:var(--c-ink);margin-bottom:14px;text-wrap:balance;}
+.svc-lead{font-size:clamp(15px,1.3vw,17px);line-height:1.6;color:var(--c-sub);}
+.svc-lead a,.fp-note a{color:var(--c-ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--c-orange);text-decoration-thickness:2px;text-underline-offset:4px;}
+.svc-lead a:hover,.fp-note a:hover{color:var(--c-orange-dk);}
+.features-inner{max-width:1200px;margin:0 auto;padding:0 var(--sp);display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;}
+#features a:focus-visible{outline:2px solid var(--c-orange);outline-offset:3px;border-radius:6px;}
+/* Tab rail */
+.features-nav{position:sticky;top:64px;align-self:start;max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto;scrollbar-width:none;padding:20px 0;z-index:30;}
+.features-nav::-webkit-scrollbar{display:none;}
+.fn-items{position:relative;}
+.fn-group+.fn-group{margin-top:16px;}
+.fn-group-name{font-size:12px;font-weight:600;color:var(--c-sub);margin-bottom:2px;}
+.fn-item{display:block;padding:8px 0;font-size:15px;line-height:22px;font-weight:500;color:var(--c-ink);opacity:.72;text-decoration:none;white-space:nowrap;transition:opacity .3s;}
+.fn-item:hover,.fn-item.active{opacity:1;}
+.fn-ink{position:absolute;left:0;top:0;width:100px;height:2px;border-radius:2px;background:var(--c-orange);transform-origin:0 50%;transform:scaleX(0);transition:transform .45s var(--ease);pointer-events:none;}
+/* Service blocks */
+.features-panels{padding:20px 0 clamp(48px,6vw,80px);display:grid;gap:32px;min-width:0;}
+.feature-panel{scroll-margin-top:76px;min-width:0;}
+.fp-card{background:var(--c-bg2);border:0.5px solid var(--c-rule);border-radius:var(--r-xl);padding:40px;position:relative;overflow:hidden;box-shadow:0 4px 12px -4px rgba(15,15,20,.06);}
+.fp-num{font-size:11px;font-weight:700;letter-spacing:3px;color:var(--c-orange);margin-bottom:14px;}
+.fp-group{font-weight:500;letter-spacing:0;color:var(--c-sub);margin-left:12px;}
+.fp-title{font-size:clamp(24px,3vw,36px);font-weight:800;letter-spacing:-1px;color:var(--c-ink);margin-bottom:12px;line-height:1.1;}
+.fp-sub{font-size:15px;color:var(--c-sub);line-height:1.65;margin-bottom:24px;max-width:62ch;}
 .fp-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-.fp-point{background:#fff;border:0.5px solid var(--c-rule);border-radius:var(--r-md);padding:16px;}
+.fp-point{display:block;background:#fff;border:0.5px solid var(--c-rule);border-radius:var(--r-md);padding:16px;color:inherit;text-decoration:none;}
+.fp-point:last-child:nth-child(odd){grid-column:1/-1;}
+.fp-point>span{display:block;}
 .fp-point-icon{font-size:18px;margin-bottom:6px;}
-.fp-point-name{font-size:13px;font-weight:600;color:var(--c-ink);margin-bottom:3px;}
-.fp-point-desc{font-size:11px;color:var(--c-muted);line-height:1.4;}
-.fp-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;padding-top:24px;border-top:0.5px solid var(--c-rule);align-items:stretch;}
-.fps-item{font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--c-orange);line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:6px 4px;box-sizing:border-box;min-height:64px;}
-.fps-item .num{display:flex;align-items:center;justify-content:center;height:34px;line-height:1;}
-.fps-item .inf{font-size:38px;line-height:1;letter-spacing:-1px;display:inline-flex;align-items:center;justify-content:center;height:34px;color:var(--c-orange);font-family:'Inter','Helvetica Neue',Arial,sans-serif;-webkit-text-fill-color:var(--c-orange);font-variant-emoji:text;font-weight:800;transform:translateY(-1px);}
-.fps-item span.lbl{display:block;font-size:11px;font-weight:400;color:var(--c-muted);margin-top:8px;letter-spacing:0;line-height:1.3;padding:0 2px;white-space:normal;word-break:normal;}
-/* Legacy: any inline span inside fps-item that isn't the number line */
-.fps-item > span:not(.num):not(.inf){display:block;font-size:11px;font-weight:400;color:var(--c-muted);margin-top:8px;letter-spacing:0;line-height:1.3;padding:0 2px;}
+.fp-point-name{font-size:14px;font-weight:600;color:var(--c-ink);margin-bottom:3px;}
+.fp-point-desc{font-size:12.5px;color:var(--c-sub);line-height:1.45;}
+a.fp-point,a.fps-item{transition:border-color .3s,transform .3s var(--ease);}
+a.fp-point:hover,a.fps-item:hover{border-color:var(--c-orange);transform:translateY(-2px);}
+.fp-go,.fps-item .src span{color:var(--c-orange);}
+.fp-note{margin-top:16px;font-size:14px;line-height:1.6;color:var(--c-sub);}
+.fp-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;padding-top:24px;border-top:0.5px solid var(--c-rule);}
+.fp-stat.n2{grid-template-columns:repeat(2,1fr);}
+.fp-stat.n4{grid-template-columns:repeat(4,1fr);}
+.fps-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:12px 6px;min-height:64px;color:inherit;text-decoration:none;}
+.fps-item .num{font-size:28px;font-weight:800;letter-spacing:-1px;line-height:34px;color:var(--c-orange);white-space:nowrap;}
+.fps-item .lbl{font-size:12px;color:var(--c-sub);margin-top:4px;line-height:1.35;}
+.fps-item .src{font-size:12px;font-weight:600;color:var(--c-ink);margin-top:6px;line-height:1.35;}
+.fps-item.txt{justify-content:center;font-size:15px;font-weight:600;line-height:1.4;color:var(--c-ink);text-wrap:balance;}
+a.fps-item{background:#fff;border:0.5px solid var(--c-rule);border-radius:var(--r-md);}
+.n4 .num{font-size:24px;}
+.fp-stat.n5{grid-template-columns:repeat(6,1fr);}
+.n5 .fps-item{grid-column:span 2;}
+.n5 .fps-item:nth-child(-n+2){grid-column:span 3;}
+/* Crossfade: only once JS marks the section live */
+@media(min-width:961px) and (prefers-reduced-motion:no-preference){
+  #features.svc-live .fp-card{opacity:.38;transition:opacity .5s ease-out;}
+  #features.svc-live .feature-panel.active .fp-card,#features.svc-live .feature-panel:focus-within .fp-card{opacity:1;}
+}
+/* Custom Tech: fourteen tabs become one dashboard (finished state is the default) */
+.ct-stage{position:relative;height:216px;margin-bottom:24px;}
+.ct-dash{position:absolute;inset:0;background:#fff;border:0.5px solid var(--c-rule);border-radius:var(--r-md);overflow:hidden;display:flex;flex-direction:column;}
+.ct-bar{display:flex;align-items:center;gap:5px;height:34px;padding:0 14px;border-bottom:0.5px solid var(--c-rule);}
+.ct-bar i{width:7px;height:7px;border-radius:50%;background:var(--c-rule);}
+.ct-bar b{margin-left:8px;font-size:12px;font-weight:600;}
+.ct-body{flex:1;min-height:0;display:grid;grid-template-columns:52px repeat(3,1fr);gap:12px;padding:0 14px 14px 0;}
+.ct-side{border-right:0.5px solid var(--c-rule);padding:16px 12px;display:grid;gap:12px;align-content:start;margin-bottom:-14px;}
+.ct-side i{height:8px;border-radius:4px;background:#ECECF0;}
+.ct-side .on,.ct-w .on{background:var(--c-orange);}
+.ct-w{margin-top:14px;padding:14px;border-radius:10px;background:var(--c-bg2);display:flex;flex-direction:column;gap:12px;min-width:0;}
+.ct-w b{font-size:12px;font-weight:600;margin-bottom:2px;}
+.ct-ln{height:8px;border-radius:4px;background:#DCDCE2;}
+.ct-cols{flex:1;display:flex;align-items:flex-end;gap:6px;}
+.ct-cols i{flex:1;border-radius:3px 3px 0 0;background:#DCDCE2;}
+.ct-tab{position:absolute;left:50%;top:50%;width:92px;height:32px;margin:-16px 0 0 -46px;padding:0 10px;display:flex;align-items:center;gap:7px;background:#fff;border:0.5px solid var(--c-rule);border-radius:8px;box-shadow:0 2px 8px rgba(15,15,20,.06);font-size:12px;font-weight:500;color:var(--c-ink);opacity:0;}
+.ct-tab::before{content:'';width:7px;height:7px;border-radius:2px;background:var(--c-orange);flex:none;}
+.ct-armed .ct-dash{opacity:0;}
+.ct-armed .ct-tab{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r));}
+.ct-play .ct-tab{animation:ctTab .8s cubic-bezier(.5,0,.2,1) both;animation-delay:calc(.35s + var(--i)*45ms);}
+.ct-play .ct-dash{animation:ctDash .6s var(--ease) 1.4s both;}
+@keyframes ctTab{from{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r));}75%{opacity:1;}to{opacity:0;transform:scale(.7);}}
+@keyframes ctDash{from{opacity:0;transform:scale(.9);}to{opacity:1;transform:none;}}
+@media(max-width:960px){
+  .features-inner{display:block;}
+  .features-nav{top:0;margin:20px calc(var(--sp)*-1) 0;padding:0;max-height:none;overflow:visible;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:0.5px solid var(--c-rule);transition:transform .3s ease-out;}
+  .features-nav.under-nav{transform:translateY(52px);}
+  .fn-items{display:flex;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 var(--sp);}
+  .fn-items::-webkit-scrollbar{display:none;}
+  .fn-group{display:flex;flex:none;gap:22px;}
+  .fn-group+.fn-group{margin:0 0 0 14px;padding-left:15px;background:linear-gradient(var(--c-rule),var(--c-rule)) 0 50%/1px 18px no-repeat;}
+  .fn-group-name{display:none;}
+  .fn-item{padding:13px 0;font-size:14px;}
+  .fn-ink{height:2px;}
+  .features-panels{padding:20px 0 56px;gap:20px;}
+  .feature-panel{scroll-margin-top:112px;}
+  .fp-card{padding:32px 24px;}
+}
+@media(max-width:600px){
+  .fp-group{display:block;margin:6px 0 0;}
+  .fp-card{padding:28px 18px;border-radius:var(--r-lg);}
+  .fp-points{grid-template-columns:1fr;}
+  .fp-stat{gap:8px;}
+  .fp-stat.n4{grid-template-columns:1fr 1fr;}
+  .fp-stat.n5{grid-template-columns:1fr 1fr;}
+  .n5 .fps-item,.n5 .fps-item:nth-child(-n+2){grid-column:auto;}
+  .n5 .fps-item:last-child{grid-column:1/-1;}
+  .fps-item .num{font-size:22px;letter-spacing:-.6px;}
+  .fps-item.txt{font-size:13px;}
+  .ct-stage{height:188px;}
+  .ct-tab{width:74px;height:26px;margin:-13px 0 0 -37px;padding:0 7px;gap:5px;font-size:11px;}
+  .ct-body{grid-template-columns:34px repeat(3,1fr);gap:8px;padding-right:8px;}
+  .ct-side{padding:14px 8px;}
+  .ct-w{padding:10px;}
+}
+
+/* Line icons */
+.ic{width:20px;height:20px;display:block;color:var(--c-orange);flex:none;}
+.fp-point-icon .ic{width:22px;height:22px;}
+/* Service button */
+.fp-cta{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:11px 20px;border:1px solid var(--c-orange);border-radius:var(--r-pill);background:#fff;color:var(--c-ink);font-size:14px;font-weight:600;line-height:1.35;text-decoration:none;transition:background .3s,color .3s;}
+.fp-cta .ic{width:16px;height:16px;transition:color .3s;}
+.fp-cta:hover{background:var(--c-orange);color:#fff;}
+.fp-cta:hover .ic{color:#fff;}
+/* Start anywhere */
+#start{background:var(--c-bg2);padding:clamp(56px,7vw,96px) var(--sp);}
+.start-in{max-width:1040px;margin:0 auto;}
+.start-in h2{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--c-ink);margin-bottom:32px;}
+.start-paths{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;}
+.start-paths li{border-top:2px solid var(--c-orange);padding-top:20px;font-size:clamp(17px,1.6vw,20px);line-height:1.45;color:var(--c-sub);text-wrap:pretty;}
+.start-paths strong{color:var(--c-ink);font-weight:700;}
+.start-how{display:flex;align-items:center;gap:40px;margin-top:48px;padding-top:28px;border-top:0.5px solid var(--c-rule);}
+.start-how h3{font-size:15px;font-weight:600;color:var(--c-ink);white-space:nowrap;}
+.start-how ol{list-style:none;flex:1;display:flex;}
+.start-how li{flex:1;display:flex;align-items:center;gap:16px;font-size:17px;font-weight:600;color:var(--c-ink);}
+.start-how li:not(:last-child)::after{content:'';flex:1;height:1px;background:var(--c-rule);margin-right:16px;}
+.start-how li:last-child{flex:none;}
+@media(max-width:760px){
+  .start-paths{grid-template-columns:1fr;gap:24px;}
+  .start-how{display:block;margin-top:36px;}
+  .start-how ol{margin-top:16px;}
+  .start-how li{font-size:14px;gap:8px;}
+  .start-how li:not(:last-child)::after{margin-right:8px;}
+}
+/* Contact form additions */
+.contact-form-card{scroll-margin-top:72px;outline:none;}
+.contact-form-card:focus-visible{outline:2px solid var(--c-orange);outline-offset:3px;}
+.cf-picked{font-size:13px;font-weight:600;color:var(--c-ink);margin:-8px 0 20px;}
+.cf-picked:empty{display:none;}
+.cf-fail{margin-top:16px;padding:14px 16px;border:1px solid #D93025;border-radius:var(--r-md);background:#fff;font-size:14px;line-height:1.55;color:var(--c-ink);}
+.cf-fail a{color:var(--c-ink);font-weight:600;}
+.btn-cf-next .ic{width:16px;height:16px;color:inherit;}
+.cfs-icon .ic{width:52px;height:52px;margin:0 auto;}
+.cfs-title{outline:none;}
+#contact .cfs-sub+div .ic{width:16px;height:16px;color:inherit;}
+#contact{overflow-x:clip;}
+.cf-actions>span:empty{display:none;}
 
 /* ══ 2. ANIMATED METRICS DASHBOARD ═══════════════════════════════════ */
 #metrics{background:linear-gradient(135deg,#FFF8F4 0%,#FFEFE3 100%);}
@@ -196,47 +302,12 @@ section{padding:clamp(60px,8vw,120px) var(--sp);}
 .cfs-title{font-size:22px;font-weight:800;color:var(--c-ink);margin-bottom:8px;}
 .cfs-sub{font-size:14px;color:var(--c-sub);line-height:1.6;}
 
-/* ══ FLOATING DOCK ═══════════════════════════════════════════════════ */
-.floating-dock{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;background:rgba(255,240,220,0.9);backdrop-filter:saturate(200%) blur(20px);-webkit-backdrop-filter:saturate(200%) blur(20px);border:0.5px solid rgba(255,107,26,0.2);border-radius:100px;box-shadow:0 8px 32px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.04);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;font-weight:500;color:#1D1D1F;max-width:calc(100vw - 20px);white-space:nowrap}
-.floating-dock .fd-brand{display:inline-flex;align-items:center;gap:6px;font-weight:700;background:#FFFFFF;border:0.5px solid rgba(255,107,26,0.25);padding:6px 12px 6px 8px;border-radius:100px;color:#1D1D1F;box-shadow:0 1px 3px rgba(0,0,0,0.04);}
-.floating-dock .fd-brand img{width:16px;height:16px;object-fit:contain;display:block;}
-.floating-dock .fd-dot{color:#86868B;padding:0 2px}
-.floating-dock .fd-desc{color:#6E6E73}
-.floating-dock .fd-cta{display:inline-flex;align-items:center;gap:6px;background:#FF6B1A;color:#fff;padding:7px 14px;border-radius:100px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s,transform .15s;border:0.5px solid transparent}
-.floating-dock .fd-cta:hover{background:#D95A10;transform:translateY(-1px)}
-.floating-dock .fd-wa{display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;padding:7px 14px;border-radius:100px;font-size:13px;font-weight:600;text-decoration:none !important;border:0.5px solid transparent;transition:background .2s,transform .15s;}
-.floating-dock .fd-wa:hover{background:#1DAA51;transform:translateY(-1px)}
-.floating-dock .fd-cta svg,.floating-dock .fd-wa svg{width:14px;height:14px;display:block;}
-.floating-dock .fd-close{border:none;background:transparent;color:#86868B;font-size:20px;cursor:pointer;padding:0 6px;line-height:1}
-.floating-dock .fd-close:hover{color:#1D1D1F}
-@media(max-width:600px){
-  .floating-dock .fd-desc,.floating-dock .fd-dot{display:none}
-  .floating-dock{padding:4px;font-size:12px;gap:5px;max-width:calc(100vw - 16px)}
-  .floating-dock .fd-brand{padding:5px 8px 5px 6px;font-size:12px;gap:5px}
-  .floating-dock .fd-brand span.fd-brand-text{display:none}
-  .floating-dock .fd-cta,.floating-dock .fd-wa{padding:6px 10px;font-size:12px}
-  .floating-dock .fd-cta span,.floating-dock .fd-wa span{display:none}
-  .floating-dock .fd-close{padding:0 4px}
-}
-
 @media(max-width:960px){
-  .features-inner{grid-template-columns:1fr;}
-  .features-nav{position:static;height:auto;padding:56px var(--sp) 28px;border-right:none;border-bottom:0.5px solid var(--c-rule);justify-content:flex-start;}
-  .features-panels{padding:32px var(--sp) 60px;margin-top:0;min-height:auto!important;position:relative;display:block;}
-  /* On mobile: no notification stack — show only active panel, no absolute positioning */
-  .feature-panel{position:relative;top:auto;left:auto;right:auto;padding:0;transform:none!important;opacity:0;height:0;overflow:hidden;filter:none!important;pointer-events:none;transition:opacity .3s ease;}
-  .feature-panel[data-stack="0"]{opacity:1;height:auto;overflow:visible;pointer-events:auto;}
-  .fp-card{padding:36px 26px;box-shadow:0 8px 24px -10px rgba(15,15,20,.10);width:100%;text-align:center;}
-  .fp-card .fp-title,.fp-card .fp-sub{text-align:center;}
-  .fp-card .fp-num{text-align:center;}
-  .fp-points{grid-template-columns:1fr 1fr;gap:10px;}
-  .fp-point{text-align:center;padding:14px 10px;}
-  .feature-panel{width:100%;}
   .kpi-row{grid-template-columns:repeat(2,1fr);}.dash-live{grid-template-columns:1fr 1fr;}
   .comp-head,.comp-row{grid-template-columns:1fr 1fr;}.ch-cell.topic,.cr-cell.topic{display:none;}
   .contact-grid{grid-template-columns:1fr;}
 }
-@media(max-width:600px){.kpi-row{grid-template-columns:1fr 1fr;}.dash-live{grid-template-columns:1fr;}.fp-points{grid-template-columns:1fr;}.fp-stat{gap:8px;}.fps-item{font-size:22px;min-height:56px;}.fps-item .num{height:28px;font-size:22px;}.fps-item .inf{font-size:32px;height:28px;}.fps-item span.lbl,.fps-item > span:not(.num):not(.inf){font-size:10px;margin-top:6px;}}
+@media(max-width:600px){.kpi-row{grid-template-columns:1fr 1fr;}.dash-live{grid-template-columns:1fr;}}
 
 /* ══ SITE FOOTER ═════════════════════════════════════════════════════ */
 .site-footer{background:var(--c-bg2);padding:48px var(--sp) 32px;border-top:0.5px solid var(--c-rule);}
@@ -266,7 +337,6 @@ section{padding:clamp(60px,8vw,120px) var(--sp);}
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/favicon.png">
-
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -275,8 +345,8 @@ section{padding:clamp(60px,8vw,120px) var(--sp);}
       "@type": "WebPage",
       "@id": "https://www.swytch.studio/services#webpage",
       "url": "https://www.swytch.studio/services",
-      "name": "Services",
-      "description": "Mumbai-based creative, AI and marketing studio helping fashion, D2C and retail brands scale through branding, Shopify, content and technology.",
+      "name": "Marketing and Technology Services in Mumbai | Swytch Studio",
+      "description": "Brand strategy, content, influencer and performance marketing, websites, apps, CRM and automation. Eight services from one Mumbai team.",
       "isPartOf": {
         "@id": "https://www.swytch.studio/#website"
       },
@@ -315,7 +385,7 @@ section{padding:clamp(60px,8vw,120px) var(--sp);}
       "name": "What services does Swytch Studio offer?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Swytch Studio offers content creation, performance marketing, website design and development, AI solutions, influencer marketing, martech, creative strategy, custom technology and short-form video clipping — a full creative-to-tech stack under one roof."
+        "text": "Swytch Studio offers creative strategy, content creation, influencer marketing, performance marketing, website design and development, martech, custom technology, AI solutions and short-form video clipping: a full creative-to-tech stack under one roof."
       }
     },
     {
@@ -328,10 +398,18 @@ section{padding:clamp(60px,8vw,120px) var(--sp);}
     },
     {
       "@type": "Question",
+      "name": "Can we start with one service and add more later?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, and most clients do."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Do you run performance marketing and content together?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. We plan paid media and creative as one full-funnel system — ads, landing pages, content and measurement — so spend and storytelling pull in the same direction."
+        "text": "Yes. We plan paid media and creative as one full-funnel system. Ads, landing pages, content and measurement are planned together, so spend and storytelling pull in the same direction."
       }
     },
     {
@@ -339,7 +417,15 @@ section{padding:clamp(60px,8vw,120px) var(--sp);}
       "name": "What kinds of brands do you work with?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Primarily fashion, retail and D2C brands, plus finance and tech — from new launches to established names like Donear, Kewal Kiran Clothing, Mahindra Finance and Coinstore."
+        "text": "Fashion, retail, real estate, finance, consumer and technology brands, from new launches to established names like Donear, Kewal Kiran Clothing, Mahindra Finance and HoABL."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who will be our point of contact?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "One lead for marketing and tech together."
       }
     },
     {
@@ -347,7 +433,7 @@ section{padding:clamp(60px,8vw,120px) var(--sp);}
       "name": "How do you price your services?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pricing depends on scope and the mix of services. Share your requirements and budget range through our contact form and we'll scope the right engagement with you."
+        "text": "Pricing depends on scope and the mix of services. Start with a free 20 minute call. Share your requirements and budget range through our contact form and we'll scope the right engagement with you."
       }
     },
     {
@@ -361,7 +447,47 @@ section{padding:clamp(60px,8vw,120px) var(--sp);}
   ]
 }
 </script>
+<link rel="stylesheet" href="/swytch-ui.css">
+<script src="/swytch-ui.js" defer></script>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5z"/><path d="M14.5 6l3 3"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.7 10.7c.6.5.9 1.2 1 1.8h5.4c.1-.6.4-1.3 1-1.8A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+  <symbol id="i-reel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 9v6l4.5-3z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 18l5-5 3.5 3.5L16 13l5 5"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 17v-5M12 17V5M18 17V9"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.6L20 18M8.6 16.4L20 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.6c2.100.900 3.500 2.900 3.500 5.400"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 14-4.500L20 9M20 4v5h-5M20 13a8 8 0 0 1-14 4.500L4 15M4 20v-5h5"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/><path d="M2 3h3l2.500 12.500h11L21 7H6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7.500h2M13 7.500h2M9 11.500h2M13 11.500h2M10 21v-5h4v5"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18.500h2"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 4.500l-3 15"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.500 4.500 0 0 0 6.400 0l3-3A4.500 4.500 0 0 0 13 4.600l-1 1M14 10a4.500 4.500 0 0 0-6.400 0l-3 3A4.500 4.500 0 0 0 11 19.400l1-1"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10.500" r="2"/><path d="M5.800 16.500c.4-1.700 1.700-2.500 3.200-2.500s2.800.8 3.200 2.500M15 10h3M15 14h3"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 6.500a4 4 0 0 1 5-3.300l-2.500 2.500.5 1.800 1.800.5L21 5.500a4 4 0 0 1-5.500 5L7 19a2 2 0 0 1-3-3l8.500-8.500"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3.500L9 4.500h6L16.500 7H20a1.500 1.500 0 0 1 1.500 1.500v9A1.500 1.500 0 0 1 20 19H4a1.500 1.500 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 4 7z"/><circle cx="12" cy="12.500" r="3.500"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 4v16M16 4v16M3 9h5M3 15h5M16 9h5M16 15h5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.800 5.200L18 10l-5.200 1.800L11 17l-1.800-5.200L4 10l5.200-1.800zM18.500 15v6M15.500 18h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 0 1-12.500 7.500L3 21l2-5.500A8.500 8.500 0 1 1 21 11.500z"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h3l1.500 4.500L8.500 9a12 12 0 0 0 6.500 6.500l1.500-2L21 15v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4.500-4.500 7-8 7-11a7 7 0 0 0-14 0c0 3 2.500 6.500 7 11z"/><circle cx="12" cy="10" r="2.500"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.300l2.800 2.700L16 9.500"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+</svg>
 <style>
 #site-nav{position:fixed;top:0;left:0;right:0;z-index:9999;height:52px;background:rgba(255,255,255,0.82);backdrop-filter:saturate(200%) blur(20px);-webkit-backdrop-filter:saturate(200%) blur(20px);border-bottom:0.5px solid rgba(210,210,215,0.55);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;}
 #site-nav .sn-inner{max-width:none;margin:0;padding:0 clamp(20px,2vw,40px);height:100%;display:flex;align-items:center;gap:40px;overflow:hidden;min-width:0;}
@@ -429,195 +555,227 @@ body{padding-top:52px;}
 <script>(function(){var p=(location.pathname.split('/').pop()||'index.html').replace('.html','');document.querySelectorAll('#site-nav a[data-page]').forEach(function(a){if(a.dataset.page===p)a.classList.add('active');});})();</script>
 
 
-<!-- FLOATING DOCK -->
-<div class="floating-dock" id="floatingDock">
-  <span class="fd-brand">
-    <img src="Swytch%20official%20logo-02%201.png" alt="Swytch" width="16" height="16">
-    <span class="fd-brand-text">Swytch Studio</span>
-  </span>
-  <a href="swytch-contact-typeform" class="fd-cta" aria-label="Contact us">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-    <span>Contact us</span>
-  </a>
-  <a href="https://api.whatsapp.com/send/?phone=%2B919821817273" class="fd-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.87 11.87 0 0 0 12.06 0C5.5 0 .17 5.34.17 11.9c0 2.1.55 4.14 1.6 5.94L0 24l6.32-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c-.01 5.45-4.44 9.88-9.9 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48a9 9 0 0 1-1.66-2.07c-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
-    <span>WhatsApp</span>
-  </a>
-  <button class="fd-close" aria-label="Close" type="button">×</button>
-</div>
-<script>(function(){var d=document.getElementById('floatingDock');if(!d)return;var c=d.querySelector('.fd-close');if(c)c.addEventListener('click',function(){d.style.display='none';});})();</script>
-
-<!-- 1. SCROLL-DRIVEN FEATURE REVEAL -->
+<!-- 1. SERVICES: header, sticky tab rail, normal-flow service blocks -->
 <section id="features">
+  <header class="svc-head">
+    <p class="fn-eyebrow">Our services</p>
+    <h1 class="fn-headline">Eight services. One team. Zero handoffs.</h1>
+    <p class="svc-lead">Marketing and technology planned together. Start with one service or bring us the whole job.</p>
+    <p class="svc-lead">Not sure where to begin? <a href="swytch-contact-typeform">Tell us your goal</a> and we will suggest the mix.</p>
+  </header>
   <div class="features-inner">
-    <div class="features-nav">
-      <p class="fn-eyebrow">Our services</p>
-      <h2 class="fn-headline">Eight services.<br>Zero handoffs.</h2>
+    <nav class="features-nav" id="svcRail" aria-label="Services">
       <div class="fn-items" id="fnItems">
-        <div class="fn-item active" id="content-creation" data-target="0" data-slug="content-creation"><div class="fn-item-dot"></div><span class="fn-item-name">Content Creation</span></div>
-        <div class="fn-item" id="performance-marketing" data-target="1" data-slug="performance-marketing"><div class="fn-item-dot"></div><span class="fn-item-name">Performance Marketing</span></div>
-        <div class="fn-item" id="website-dev" data-target="2" data-slug="website-dev"><div class="fn-item-dot"></div><span class="fn-item-name">Website Design & Dev</span></div>
-        <div class="fn-item" id="ai-solutions" data-target="3" data-slug="ai-solutions"><div class="fn-item-dot"></div><span class="fn-item-name">AI Solutions</span></div>
-        <div class="fn-item" id="influencer-marketing" data-target="4" data-slug="influencer-marketing"><div class="fn-item-dot"></div><span class="fn-item-name">Influencer Marketing</span></div>
-        <div class="fn-item" id="martech" data-target="5" data-slug="martech"><div class="fn-item-dot"></div><span class="fn-item-name">MarTech</span></div>
-        <div class="fn-item" id="creative-strategy" data-target="6" data-slug="creative-strategy"><div class="fn-item-dot"></div><span class="fn-item-name">Creative Strategy</span></div>
-        <div class="fn-item" id="custom-tech" data-target="7" data-slug="custom-tech"><div class="fn-item-dot"></div><span class="fn-item-name">Custom Tech</span></div>
+        <div class="fn-group" role="group" aria-label="Brand and Creative">
+          <p class="fn-group-name" aria-hidden="true">Brand and Creative</p>
+          <a class="fn-item" href="#creative-strategy" data-target="0"><span class="fn-item-name">Creative Strategy</span></a>
+        </div>
+        <div class="fn-group" role="group" aria-label="Growth and Content">
+          <p class="fn-group-name" aria-hidden="true">Growth and Content</p>
+          <a class="fn-item" href="#content-creation" data-target="1"><span class="fn-item-name">Content Creation</span></a>
+          <a class="fn-item" href="#influencer-marketing" data-target="2"><span class="fn-item-name">Influencer Marketing</span></a>
+          <a class="fn-item" href="#performance-marketing" data-target="3"><span class="fn-item-name">Performance Marketing</span></a>
+        </div>
+        <div class="fn-group" role="group" aria-label="Technology and Automation">
+          <p class="fn-group-name" aria-hidden="true">Technology and Automation</p>
+          <a class="fn-item" href="#website-dev" data-target="4"><span class="fn-item-name">Website Design &amp; Dev</span></a>
+          <a class="fn-item" href="#martech" data-target="5"><span class="fn-item-name">MarTech</span></a>
+          <a class="fn-item" href="#custom-tech" data-target="6"><span class="fn-item-name">Custom Tech</span></a>
+          <a class="fn-item" href="#ai-solutions" data-target="7"><span class="fn-item-name">AI Solutions</span></a>
+        </div>
+        <span class="fn-ink" aria-hidden="true"></span>
       </div>
-    </div>
+    </nav>
     <div class="features-panels" id="featurePanels">
-
-      <div class="feature-panel active" id="service-01" data-panel="0" data-stack="0">
+      <article class="feature-panel" id="creative-strategy" data-panel="0">
         <div class="fp-card">
-          <div class="fp-num">SERVICE 01</div>
-          <div class="fp-title">Content Creation & Management</div>
-          <div class="fp-sub">From strategy and scripting to production and analytics. We run your content as a system, not a reaction to trends.</div>
+          <div class="fp-num">SERVICE 01<span class="fp-group">Brand and Creative</span></div>
+          <h2 class="fp-title">Creative Strategy</h2>
+          <p class="fp-sub">Brand voice, visual identity, campaign concepting, and content direction, built for brands that want to be remembered, not just scrolled past.</p>
           <div class="fp-points">
-            <div class="fp-point"><div class="fp-point-icon">🎬</div><div class="fp-point-name">Reels & Short-form</div><div class="fp-point-desc">High-retention vertical content for Instagram and YouTube Shorts.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">🗂️</div><div class="fp-point-name">Content Calendars</div><div class="fp-point-desc">30 days planned and briefed — hooks, formats, CTAs pre-loaded.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">📸</div><div class="fp-point-name">Static & Carousels</div><div class="fp-point-desc">On-brand, platform-native, designed to convert.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">📊</div><div class="fp-point-name">Analytics & Reporting</div><div class="fp-point-desc">Weekly reports — what worked, what didn't, what's next.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pen"/></svg></div><div class="fp-point-name">Brand Identity</div><div class="fp-point-desc">Voice, tone, visual language and positioning, all clearly defined.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bulb"/></svg></div><div class="fp-point-name">Campaign Concepting</div><div class="fp-point-desc">From theme to execution. Big ideas that travel across channels.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg></div><div class="fp-point-name">Content Direction</div><div class="fp-point-desc">Creative guidelines so every piece of content feels like it belongs.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg></div><div class="fp-point-name">Design Systems</div><div class="fp-point-desc">Templates and toolkits so your team can create on-brand fast.</div></div>
           </div>
-          <div class="fp-stat">
-            <div class="fps-item"><span class="num">30+</span><span class="lbl">Posts/month</span></div>
-            <div class="fps-item"><span class="num">48h</span><span class="lbl">Turnaround</span></div>
-            <div class="fps-item"><span class="num">3×</span><span class="lbl">Avg engagement lift</span></div>
+          <div class="fp-stat n2">
+            <div class="fps-item"><span class="num" data-su-count>2 week</span> <span class="lbl">brand sprint</span></div>
+            <div class="fps-item txt">Identity, voice and campaign ideas in one engagement</div>
           </div>
+          <a class="fp-cta" href="#contact" data-goal="Build or refresh brand identity">Talk to us about Creative Strategy <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
         </div>
-      </div>
+      </article>
 
-      <div class="feature-panel" id="service-02" data-panel="1" data-stack="1">
+      <article class="feature-panel" id="content-creation" data-panel="1">
         <div class="fp-card">
-          <div class="fp-num">SERVICE 02</div>
-          <div class="fp-title">Performance Marketing</div>
-          <div class="fp-sub">Ads that pay for themselves. Every rupee tracked to revenue, every campaign optimised to a real outcome.</div>
+          <div class="fp-num">SERVICE 02<span class="fp-group">Growth and Content</span></div>
+          <h2 class="fp-title">Content Creation &amp; Management</h2>
+          <p class="fp-sub">From strategy and scripting to production and analytics. We run your content as a system, not a reaction to trends.</p>
           <div class="fp-points">
-            <div class="fp-point"><div class="fp-point-icon">🎯</div><div class="fp-point-name">Meta Ads</div><div class="fp-point-desc">Prospecting, retargeting, and retention across Meta.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">🔍</div><div class="fp-point-name">Google Ads</div><div class="fp-point-desc">Search, shopping, YouTube, display — full-funnel.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">📈</div><div class="fp-point-name">Attribution</div><div class="fp-point-desc">Every rupee tracked, click to purchase.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">🔬</div><div class="fp-point-name">Creative Testing</div><div class="fp-point-desc">Multi-variant testing. Scale winners, kill losers fast.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-reel"/></svg></div><div class="fp-point-name">Reels &amp; Short-form</div><div class="fp-point-desc">High-retention vertical content for Instagram and YouTube Shorts.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></div><div class="fp-point-name">Content Calendars</div><div class="fp-point-desc">30 days planned and briefed, with hooks, formats and CTAs ready to go.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-image"/></svg></div><div class="fp-point-name">Static &amp; Carousels</div><div class="fp-point-desc">On-brand, platform-native, designed to convert.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bars"/></svg></div><div class="fp-point-name">Analytics &amp; Reporting</div><div class="fp-point-desc">Weekly reports on what worked, what didn't, what's next.</div></div>
+            <a class="fp-point" href="service-clipping"><span class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cut"/></svg></span><span class="fp-point-name">Short-form clipping<span class="fp-go" aria-hidden="true"> →</span></span><span class="fp-point-desc">Long videos cut into Reels and Shorts.</span></a>
           </div>
-          <div class="fp-stat">
-            <div class="fps-item"><span class="num">3.2×</span><span class="lbl">Avg ROAS</span></div>
-            <div class="fps-item"><span class="num">68%</span><span class="lbl">Retention lift</span></div>
-            <div class="fps-item"><span class="num">90d</span><span class="lbl">To results</span></div>
+          <div class="fp-stat n3">
+            <div class="fps-item"><span class="num" data-su-count>30+</span> <span class="lbl">Posts/month</span></div>
+            <div class="fps-item"><span class="num" data-su-count>48h</span> <span class="lbl">Turnaround</span></div>
+            <div class="fps-item"><span class="num" data-su-count>3×</span> <span class="lbl">Avg engagement lift</span></div>
           </div>
+          <a class="fp-cta" href="#contact" data-goal="Scale content production">Talk to us about Content Creation <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
         </div>
-      </div>
+      </article>
 
-      <div class="feature-panel" id="service-03" data-panel="2" data-stack="2">
+      <article class="feature-panel" id="influencer-marketing" data-panel="2">
         <div class="fp-card">
-          <div class="fp-num">SERVICE 03</div>
-          <div class="fp-title">Website Design & Development</div>
-          <div class="fp-sub">Not pretty websites. Websites that convert. CRO-first, mobile-native from day one, built to make visitors act.</div>
+          <div class="fp-num">SERVICE 03<span class="fp-group">Growth and Content</span></div>
+          <h2 class="fp-title">Influencer Marketing</h2>
+          <p class="fp-sub">Creator matching, briefs, UTM tracking, and ROI reporting. Not gifting. Performance. Right creator, right audience.</p>
           <div class="fp-points">
-            <div class="fp-point"><div class="fp-point-icon">🛒</div><div class="fp-point-name">Shopify Builds</div><div class="fp-point-desc">D2C-optimised Shopify stores that sell.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">⚡</div><div class="fp-point-name">CRO Audits</div><div class="fp-point-desc">Find and fix every conversion killer on your site.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">📱</div><div class="fp-point-name">Mobile-First</div><div class="fp-point-desc">70% of your traffic is mobile. We build for that first.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">⚙️</div><div class="fp-point-name">Custom Builds</div><div class="fp-point-desc">React, Next.js, or WordPress — whatever fits your logic.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-users"/></svg></div><div class="fp-point-name">Creator Matching</div><div class="fp-point-desc">Data-driven creator selection that puts audience fit over followers.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-brief"/></svg></div><div class="fp-point-name">Creative Briefs</div><div class="fp-point-desc">Detailed briefs that produce better content the first time.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-loop"/></svg></div><div class="fp-point-name">UGC at Scale</div><div class="fp-point-desc">Always-on UGC pipelines. Content that feeds your ads.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bars"/></svg></div><div class="fp-point-name">ROI Tracking</div><div class="fp-point-desc">UTMs, unique codes, post-campaign revenue attribution.</div></div>
           </div>
-          <div class="fp-stat">
-            <div class="fps-item"><span class="num">4 – 6wk</span><span class="lbl">Build time</span></div>
-            <div class="fps-item"><span class="num">3s</span><span class="lbl">Load time target</span></div>
-            <div class="fps-item"><span class="num">+40%</span><span class="lbl">Avg CVR lift</span></div>
+          <div class="fp-stat n4">
+            <div class="fps-item"><span class="num" data-su-count>3 – 5×</span> <span class="lbl">Avg ROI</span></div>
+            <div class="fps-item"><span class="num" data-su-count>48h</span> <span class="lbl">Creator turnaround</span></div>
+            <div class="fps-item"><span class="num" data-su-count>100+</span> <span class="lbl">Creator network</span></div>
+            <a class="fps-item" href="case-study-dcot-donear"><span class="num" data-su-count>200+</span> <span class="lbl">stores, 15 days</span> <span class="src">D'cot festive campaign <span aria-hidden="true">→</span></span></a>
           </div>
+          <a class="fp-cta" href="#contact" data-goal="Run influencer campaigns">Talk to us about Influencer Marketing <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
         </div>
-      </div>
+      </article>
 
-      <div class="feature-panel" id="service-04" data-panel="3" data-stack="3">
+      <article class="feature-panel" id="performance-marketing" data-panel="3">
         <div class="fp-card">
-          <div class="fp-num">SERVICE 04</div>
-          <div class="fp-title">AI Solutions</div>
-          <div class="fp-sub">AI as infrastructure, not a gimmick. Embedded into content production, campaigns, and creative — 10× output at the same cost.</div>
+          <div class="fp-num">SERVICE 04<span class="fp-group">Growth and Content</span></div>
+          <h2 class="fp-title">Performance Marketing</h2>
+          <p class="fp-sub">Paid media tracked to revenue. Every rupee attributed, every campaign optimised to a real outcome.</p>
           <div class="fp-points">
-            <div class="fp-point"><div class="fp-point-icon">📸</div><div class="fp-point-name">AI Fashion Shoots</div><div class="fp-point-desc">Studio-quality photos. No studio, no logistics.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">🎥</div><div class="fp-point-name">CGI Ad Films</div><div class="fp-point-desc">TVC-quality films from ₹15,000, not ₹15,00,000.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">🤖</div><div class="fp-point-name">Content Automation</div><div class="fp-point-desc">AI-drafted copy and scripts at scale.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">🔄</div><div class="fp-point-name">Workflow AI</div><div class="fp-point-desc">AI embedded into briefs, approvals, and reporting.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-target"/></svg></div><div class="fp-point-name">Meta Ads</div><div class="fp-point-desc">Prospecting, retargeting, and retention across Meta.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-search"/></svg></div><div class="fp-point-name">Google Ads</div><div class="fp-point-desc">Search, shopping, YouTube and display, across the full funnel.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-trend"/></svg></div><div class="fp-point-name">Attribution</div><div class="fp-point-desc">Every rupee tracked, click to purchase.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-flask"/></svg></div><div class="fp-point-name">Creative Testing</div><div class="fp-point-desc">Multi-variant testing. Scale winners, kill losers fast.</div></div>
           </div>
-          <div class="fp-stat">
-            <div class="fps-item"><span class="num">10×</span><span class="lbl">Output speed</span></div>
-            <div class="fps-item"><span class="num">70%</span><span class="lbl">Cost reduction</span></div>
-            <div class="fps-item"><span class="num">48h</span><span class="lbl">Delivery</span></div>
+          <div class="fp-stat n2">
+            <div class="fps-item"><span class="num" data-su-count>5.8×</span> <span class="lbl">Avg ROAS</span></div>
+            <div class="fps-item"><span class="num" data-su-count>90d</span> <span class="lbl">To results</span></div>
           </div>
+          <a class="fp-cta" href="#contact" data-goal="Increase online sales / ROAS">Talk to us about Performance Marketing <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
         </div>
-      </div>
+      </article>
 
-      <div class="feature-panel" id="service-05" data-panel="4" data-stack="4">
+      <article class="feature-panel" id="website-dev" data-panel="4">
         <div class="fp-card">
-          <div class="fp-num">SERVICE 05</div>
-          <div class="fp-title">Influencer Marketing</div>
-          <div class="fp-sub">Creator matching, briefs, UTM tracking, and ROI reporting. Not gifting — performance. Right creator, right audience.</div>
+          <div class="fp-num">SERVICE 05<span class="fp-group">Technology and Automation</span></div>
+          <h2 class="fp-title">Website Design &amp; Development</h2>
+          <p class="fp-sub">Websites built to convert. Fast, mobile-first and easy to run.</p>
           <div class="fp-points">
-            <div class="fp-point"><div class="fp-point-icon">🎯</div><div class="fp-point-name">Creator Matching</div><div class="fp-point-desc">Data-driven creator selection — audience fit over followers.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">📋</div><div class="fp-point-name">Creative Briefs</div><div class="fp-point-desc">Detailed briefs that produce better content — first time.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">🔗</div><div class="fp-point-name">UGC at Scale</div><div class="fp-point-desc">Always-on UGC pipelines. Content that feeds your ads.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">📊</div><div class="fp-point-name">ROI Tracking</div><div class="fp-point-desc">UTMs, unique codes, post-campaign revenue attribution.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg></div><div class="fp-point-name">Ecommerce Builds</div><div class="fp-point-desc">Shopify and WooCommerce stores that sell.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-building"/></svg></div><div class="fp-point-name">Brand and corporate sites</div><div class="fp-point-desc">Clear, fast sites for companies that are not selling a product online.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-trend"/></svg></div><div class="fp-point-name">CRO Audits</div><div class="fp-point-desc">Find and fix every conversion killer on your site.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></div><div class="fp-point-name">Mobile-First</div><div class="fp-point-desc">70% of your traffic is mobile. We build for that first.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></div><div class="fp-point-name">Custom Builds</div><div class="fp-point-desc">React, Next.js, or WordPress, whichever fits your logic.</div></div>
           </div>
-          <div class="fp-stat">
-            <div class="fps-item"><span class="num">3 – 5×</span><span class="lbl">Avg ROI</span></div>
-            <div class="fps-item"><span class="num">48h</span><span class="lbl">Creator turnaround</span></div>
-            <div class="fps-item"><span class="num">100+</span><span class="lbl">Creator network</span></div>
+          <div class="fp-stat n3">
+            <div class="fps-item"><span class="num" data-su-count>4 – 6wk</span> <span class="lbl">Build time</span></div>
+            <div class="fps-item"><span class="num" data-su-count>3s</span> <span class="lbl">Load time target</span></div>
+            <div class="fps-item"><span class="num" data-su-count>+40%</span> <span class="lbl">Avg CVR lift</span></div>
           </div>
+          <a class="fp-cta" href="#contact" data-goal="Launch or redesign website">Talk to us about Website Design &amp; Dev <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
         </div>
-      </div>
+      </article>
 
-      <div class="feature-panel" id="service-06" data-panel="5" data-stack="5">
+      <article class="feature-panel" id="martech" data-panel="5">
         <div class="fp-card">
-          <div class="fp-num">SERVICE 06</div>
-          <div class="fp-title">MarTech Services</div>
-          <div class="fp-sub">Stack setup, CRM integration, live dashboards, and automation. Every tool connected, every workflow running without you touching it.</div>
+          <div class="fp-num">SERVICE 06<span class="fp-group">Technology and Automation</span></div>
+          <h2 class="fp-title">MarTech Services</h2>
+          <p class="fp-sub">Stack setup, CRM integration, live dashboards, and automation. Every tool connected, every workflow running without you touching it.</p>
           <div class="fp-points">
-            <div class="fp-point"><div class="fp-point-icon">🔗</div><div class="fp-point-name">Stack Integration</div><div class="fp-point-desc">CRM, ads, analytics, email — all talking to each other.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">📊</div><div class="fp-point-name">Live Dashboards</div><div class="fp-point-desc">One screen. Every metric. Updated in real time.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">⚡</div><div class="fp-point-name">Automation</div><div class="fp-point-desc">Zapier, Make, n8n — workflows that run themselves.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">📧</div><div class="fp-point-name">Email & WhatsApp</div><div class="fp-point-desc">Retention flows that activate, nurture, and win back.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-link"/></svg></div><div class="fp-point-name">Stack Integration</div><div class="fp-point-desc">CRM, ads, analytics and email, all talking to each other.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dash"/></svg></div><div class="fp-point-name">Live Dashboards</div><div class="fp-point-desc">One screen. Every metric. Updated in real time.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></div><div class="fp-point-name">Automation</div><div class="fp-point-desc">Zapier, Make and n8n workflows that run themselves.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></div><div class="fp-point-name">Email &amp; WhatsApp</div><div class="fp-point-desc">Retention flows that activate, nurture, and win back.</div></div>
           </div>
-          <div class="fp-stat">
-            <div class="fps-item"><span class="num">68%</span><span class="lbl">Retention lift</span></div>
-            <div class="fps-item"><span class="inf">∞</span><span class="lbl">Tools connected</span></div>
-            <div class="fps-item"><span class="num">0</span><span class="lbl">Manual steps</span></div>
+          <p class="fp-note">MarTech connects the tools you already use. <a href="#custom-tech">Custom Tech</a> builds the ones you don't have yet.</p>
+          <div class="fp-stat n3">
+            <div class="fps-item"><span class="num" data-su-count>68%</span> <span class="lbl">Retention lift</span></div>
+            <div class="fps-item txt">CRM, ads, analytics and email in one view</div>
+            <div class="fps-item txt">Live dashboards</div>
           </div>
+          <a class="fp-cta" href="#contact" data-goal="Build marketing automation">Talk to us about MarTech <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
         </div>
-      </div>
+      </article>
 
-      <div class="feature-panel" id="service-07" data-panel="6" data-stack="6">
+      <article class="feature-panel" id="custom-tech" data-panel="6">
         <div class="fp-card">
-          <div class="fp-num">SERVICE 07</div>
-          <div class="fp-title">Creative Strategy</div>
-          <div class="fp-sub">Brand voice, visual identity, campaign concepting, and content direction — built for brands that want to be remembered, not just scrolled past.</div>
+          <div class="fp-num">SERVICE 07<span class="fp-group">Technology and Automation</span></div>
+          <h2 class="fp-title">Custom Tech Services</h2>
+          <p class="fp-sub">Apps, CRM, portals and integrations built around how your business works, not a template.</p>
+          <div class="ct-stage" id="ctStage" aria-hidden="true">
+            <div class="ct-dash">
+              <div class="ct-bar"><i></i><i></i><i></i><b>Your dashboard</b></div>
+              <div class="ct-body">
+                <div class="ct-side"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+                <div class="ct-w"><b>Leads</b><i class="ct-ln" style="width:82%"></i><i class="ct-ln" style="width:64%"></i><i class="ct-ln" style="width:73%"></i></div>
+                <div class="ct-w"><b>Orders</b><div class="ct-cols"><i style="height:45%"></i><i style="height:70%"></i><i style="height:55%"></i><i class="on" style="height:100%"></i><i style="height:80%"></i></div></div>
+                <div class="ct-w"><b>Stock</b><i class="ct-ln on" style="width:88%"></i><i class="ct-ln" style="width:52%"></i><i class="ct-ln" style="width:69%"></i></div>
+              </div>
+            </div>
+            <span class="ct-tab">Sheets</span>
+            <span class="ct-tab">Orders</span>
+            <span class="ct-tab">Inbox</span>
+            <span class="ct-tab">Stock</span>
+            <span class="ct-tab">Leads</span>
+            <span class="ct-tab">Invoices</span>
+            <span class="ct-tab">Quotes</span>
+            <span class="ct-tab">Tasks</span>
+            <span class="ct-tab">Returns</span>
+            <span class="ct-tab">Calendar</span>
+            <span class="ct-tab">Notes</span>
+            <span class="ct-tab">Reports</span>
+            <span class="ct-tab">Chats</span>
+            <span class="ct-tab">Files</span>
+          </div>
           <div class="fp-points">
-            <div class="fp-point"><div class="fp-point-icon">🎨</div><div class="fp-point-name">Brand Identity</div><div class="fp-point-desc">Voice, tone, visual language, and positioning — all defined.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">💡</div><div class="fp-point-name">Campaign Concepting</div><div class="fp-point-desc">From theme to execution. Big ideas that travel across channels.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">✍️</div><div class="fp-point-name">Content Direction</div><div class="fp-point-desc">Creative guidelines so every piece of content feels like it belongs.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">📐</div><div class="fp-point-name">Design Systems</div><div class="fp-point-desc">Templates and toolkits so your team can create on-brand fast.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-person"/></svg></div><div class="fp-point-name">Custom CRM and sales tools</div><div class="fp-point-desc">Leads, follow-ups, quotes and customer history in one place, set up the way your team sells. From 3 weeks.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg></div><div class="fp-point-name">Mobile Apps</div><div class="fp-point-desc">iOS and Android, designed and built from scratch.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg></div><div class="fp-point-name">Integrations</div><div class="fp-point-desc">Connect any two tools. Build what doesn't exist yet.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tools"/></svg></div><div class="fp-point-name">Internal Tools</div><div class="fp-point-desc">Dashboards, ops tools, and portals your team will actually use.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg></div><div class="fp-point-name">API Development</div><div class="fp-point-desc">REST, GraphQL, webhooks and whatever your stack needs.</div></div>
           </div>
-          <div class="fp-stat">
-            <div class="fps-item"><span class="num">2wk</span><span class="lbl">Brand sprint</span></div>
-            <div class="fps-item"><span class="num">100%</span><span class="lbl">Original</span></div>
-            <div class="fps-item"><span class="inf">∞</span><span class="lbl">Differentiation</span></div>
+          <div class="fp-stat n5">
+            <div class="fps-item"><span class="num" data-su-count>6 to 12 weeks</span> <span class="lbl">app delivery</span></div>
+            <div class="fps-item txt">iOS, Android and web</div>
+            <a class="fps-item" href="case-study-national-handloom"><span class="num" data-su-count>3L+</span> <span class="lbl">SKUs digitised</span> <span class="src">National Handloom <span aria-hidden="true">→</span></span></a>
+            <a class="fps-item" href="portfolio"><span class="num" data-su-count>200K+</span> <span class="lbl">app downloads</span> <span class="src">Metubez <span aria-hidden="true">→</span></span></a>
+            <a class="fps-item" href="case-study-decentralised-investment"><span class="num">Web3</span> <span class="lbl">engineering</span> <span class="src">Decentralised Investment Group <span aria-hidden="true">→</span></span></a>
           </div>
+          <a class="fp-cta" href="#contact" data-goal="Build a custom app or CRM">Talk to us about Custom Tech <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
         </div>
-      </div>
+      </article>
 
-      <div class="feature-panel" id="service-08" data-panel="7" data-stack="7">
+      <article class="feature-panel" id="ai-solutions" data-panel="7">
         <div class="fp-card">
-          <div class="fp-num">SERVICE 08</div>
-          <div class="fp-title">Custom Tech Services</div>
-          <div class="fp-sub">Apps, integrations, and bespoke tools built to your exact business logic. iOS, Android, or web — engineered for how your business actually works.</div>
+          <div class="fp-num">SERVICE 08<span class="fp-group">Technology and Automation</span></div>
+          <h2 class="fp-title">AI Solutions</h2>
+          <p class="fp-sub">AI across everything we do. Faster content, smarter workflows and automation, directed by people.</p>
           <div class="fp-points">
-            <div class="fp-point"><div class="fp-point-icon">📱</div><div class="fp-point-name">Mobile Apps</div><div class="fp-point-desc">iOS and Android, designed and built from scratch.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">🔌</div><div class="fp-point-name">Integrations</div><div class="fp-point-desc">Connect any two tools. Build what doesn't exist yet.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">🛠️</div><div class="fp-point-name">Internal Tools</div><div class="fp-point-desc">Dashboards, ops tools, and portals your team will actually use.</div></div>
-            <div class="fp-point"><div class="fp-point-icon">⚙️</div><div class="fp-point-name">API Development</div><div class="fp-point-desc">REST, GraphQL, webhooks — whatever your stack needs.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-camera"/></svg></div><div class="fp-point-name">AI Product and Fashion Shoots</div><div class="fp-point-desc">Studio-quality photos. No studio, no logistics.</div></div>
+            <a class="fp-point" href="case-study-hoabl-varanasi"><span class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-film"/></svg></span><span class="fp-point-name">AI Films and TVCs<span class="fp-go" aria-hidden="true"> →</span></span><span class="fp-point-desc">CGI ad films and TV commercials, including HoABL, India's first AI TV commercial. TVC-quality films from ₹15,000, not ₹15,00,000.</span></a>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg></div><div class="fp-point-name">Content Automation</div><div class="fp-point-desc">AI-drafted copy and scripts at scale.</div></div>
+            <div class="fp-point"><div class="fp-point-icon" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-loop"/></svg></div><div class="fp-point-name">Workflow AI</div><div class="fp-point-desc">AI embedded into briefs, approvals, and reporting.</div></div>
           </div>
-          <div class="fp-stat">
-            <div class="fps-item"><span class="num">6 – 12wk</span><span class="lbl">App delivery</span></div>
-            <div class="fps-item"><span class="num">React</span><span class="lbl">Frontend</span></div>
-            <div class="fps-item"><span class="num">Node.js</span><span class="lbl">Backend</span></div>
+          <div class="fp-stat n3">
+            <div class="fps-item"><span class="num" data-su-count>10×</span> <span class="lbl">Output speed</span></div>
+            <div class="fps-item"><span class="num" data-su-count>70%</span> <span class="lbl">Cost reduction</span></div>
+            <div class="fps-item"><span class="num" data-su-count>48h</span> <span class="lbl">Delivery</span></div>
           </div>
+          <a class="fp-cta" href="#contact" data-goal="Use AI for content or workflows">Talk to us about AI Solutions <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></a>
         </div>
-      </div>
-
+      </article>
     </div>
   </div>
 </section>
@@ -635,63 +793,81 @@ body{padding-top:52px;}
   #svc-faq details[open] summary::after{content:"\2013";}
   #svc-faq .faq-a{padding:0 46px 24px 0;margin:0;font-size:15.5px;line-height:1.75;color:var(--c-sub,#5b5d63);}
 </style>
-<section id="svc-faq"><div class="inner"><p class="eyebrow">FAQ</p><h2>Questions, answered.</h2><details class="faq-item"><summary>What services does Swytch Studio offer?</summary><p class="faq-a">Swytch Studio offers content creation, performance marketing, website design and development, AI solutions, influencer marketing, martech, creative strategy, custom technology and short-form video clipping — a full creative-to-tech stack under one roof.</p></details><details class="faq-item"><summary>Can Swytch handle both the creative and the technical build?</summary><p class="faq-a">Yes. We&#x27;re a single studio covering brand and content as well as Shopify, websites, apps and custom tooling, so your marketing and your tech are built to work together instead of being handed between separate vendors.</p></details><details class="faq-item"><summary>Do you run performance marketing and content together?</summary><p class="faq-a">Yes. We plan paid media and creative as one full-funnel system — ads, landing pages, content and measurement — so spend and storytelling pull in the same direction.</p></details><details class="faq-item"><summary>What kinds of brands do you work with?</summary><p class="faq-a">Primarily fashion, retail and D2C brands, plus finance and tech — from new launches to established names like Donear, Kewal Kiran Clothing, Mahindra Finance and Coinstore.</p></details><details class="faq-item"><summary>How do you price your services?</summary><p class="faq-a">Pricing depends on scope and the mix of services. Share your requirements and budget range through our contact form and we&#x27;ll scope the right engagement with you.</p></details><details class="faq-item"><summary>Where is Swytch based and do you work remotely?</summary><p class="faq-a">We&#x27;re based in Mumbai, India, and work with brands across India and internationally.</p></details></div></section>
+<!-- START ANYWHERE -->
+<section id="start">
+  <div class="start-in">
+    <h2>Start anywhere</h2>
+    <ul class="start-paths">
+      <li><strong>Launch:</strong> brand, website and first campaigns.</li>
+      <li><strong>Grow:</strong> content, influencer and paid media, tracked to revenue.</li>
+      <li><strong>Build:</strong> CRM, apps and automation around your business.</li>
+    </ul>
+    <div class="start-how">
+      <h3>How we work</h3>
+      <ol><li>Discover</li><li>Plan</li><li>Build</li><li>Run</li></ol>
+    </div>
+  </div>
+</section>
+<section id="svc-faq"><div class="inner"><p class="eyebrow">FAQ</p><h2>Questions, answered.</h2><details class="faq-item"><summary>What services does Swytch Studio offer?</summary><p class="faq-a">Swytch Studio offers creative strategy, content creation, influencer marketing, performance marketing, website design and development, martech, custom technology, AI solutions and short-form video clipping: a full creative-to-tech stack under one roof.</p></details><details class="faq-item"><summary>Can Swytch handle both the creative and the technical build?</summary><p class="faq-a">Yes. We're a single studio covering brand and content as well as Shopify, websites, apps and custom tooling, so your marketing and your tech are built to work together instead of being handed between separate vendors.</p></details><details class="faq-item"><summary>Can we start with one service and add more later?</summary><p class="faq-a">Yes, and most clients do.</p></details><details class="faq-item"><summary>Do you run performance marketing and content together?</summary><p class="faq-a">Yes. We plan paid media and creative as one full-funnel system. Ads, landing pages, content and measurement are planned together, so spend and storytelling pull in the same direction.</p></details><details class="faq-item"><summary>What kinds of brands do you work with?</summary><p class="faq-a">Fashion, retail, real estate, finance, consumer and technology brands, from new launches to established names like Donear, Kewal Kiran Clothing, Mahindra Finance and HoABL.</p></details><details class="faq-item"><summary>Who will be our point of contact?</summary><p class="faq-a">One lead for marketing and tech together.</p></details><details class="faq-item"><summary>How do you price your services?</summary><p class="faq-a">Pricing depends on scope and the mix of services. Start with a free 20 minute call. Share your requirements and budget range through our contact form and we'll scope the right engagement with you.</p></details><details class="faq-item"><summary>Where is Swytch based and do you work remotely?</summary><p class="faq-a">We're based in Mumbai, India, and work with brands across India and internationally.</p></details></div></section>
 <section id="contact">
   <div class="container">
     <div class="contact-grid">
       <div data-anim="left">
         <p class="eyebrow">Get in touch</p>
-        <h2 class="contact-left" style="font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-1.5px;color:var(--c-ink);margin-bottom:16px;line-height:1.06;">Let's build something remarkable.</h2>
+        <h2 class="contact-left" style="font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-1.5px;color:var(--c-ink);margin-bottom:16px;line-height:1.06;">Tell us what you are building.</h2>
         <p style="font-size:15px;color:var(--c-sub);line-height:1.7;margin-bottom:36px;">Fill in the brief or reach us directly. We'll get back within one business day with a clear plan, not a deck.</p>
         <div class="contact-methods">
           <a href="mailto:hello@swytch.studio" class="cm-item">
-            <div class="cm-icon">✉️</div>
+            <div class="cm-icon"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></div>
             <div><div class="cm-label">Email</div><div class="cm-value">hello@swytch.studio</div></div>
           </a>
           <a href="https://api.whatsapp.com/send/?phone=%2B919821817273" class="cm-item">
-            <div class="cm-icon">💬</div>
+            <div class="cm-icon"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg></div>
             <div><div class="cm-label">WhatsApp</div><div class="cm-value">+91 98218 17273</div></div>
           </a>
           <a href="tel:+919821817273" class="cm-item">
-            <div class="cm-icon">📞</div>
+            <div class="cm-icon"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-call"/></svg></div>
             <div><div class="cm-label">Phone</div><div class="cm-value">+91 98218 17273</div></div>
           </a>
           <div class="cm-item" style="cursor:default;">
-            <div class="cm-icon">📍</div>
+            <div class="cm-icon"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg></div>
             <div><div class="cm-label">Office</div><div class="cm-value">WeWork Oberoi Commerz II, Goregaon, Mumbai 400063</div></div>
           </div>
           <div class="cm-item" style="cursor:default;">
-            <div class="cm-icon">🕐</div>
+            <div class="cm-icon"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg></div>
             <div><div class="cm-label">Hours</div><div class="cm-value">Monday – Friday, 10am – 8pm IST</div></div>
           </div>
         </div>
       </div>
       <div data-anim="right">
-        <div class="contact-form-card">
+        <div class="contact-form-card" id="cfCard" tabindex="-1" role="group" aria-label="Project brief form">
           <div class="cf-progress"><div class="cf-progress-fill" id="cfProg" style="width:25%"></div></div>
+
+          <p class="cf-picked" id="cfPicked" role="status"></p>
 
           <div class="cf-step active" id="cf1">
             <div class="cf-title">About your brand</div>
             <div class="cf-sub">Let's start with the basics.</div>
-            <div class="cf-field" data-validate="brand"><label>Brand name</label><input type="text" name="brand" autocomplete="organization" placeholder="Enter your brand name" required minlength="2"><div class="cf-error">Please enter a brand name (2+ characters).</div></div>
-            <div class="cf-field" data-validate="industry"><label>Industry</label>
-              <select name="industry" required>
+            <div class="cf-field" data-validate="brand"><label for="cf-brand">Brand or company name</label><input type="text" id="cf-brand" name="brand" autocomplete="organization" placeholder="Enter your brand or company name" required minlength="2"><div class="cf-error">Please enter a brand or company name (2+ characters).</div></div>
+            <div class="cf-field" data-validate="industry"><label for="cf-industry">Industry</label>
+              <select id="cf-industry" name="industry" required>
                 <option value="">Select your industry</option>
                 <option>Fashion &amp; Apparel</option><option>Beauty &amp; Personal Care</option>
                 <option>Food &amp; Beverage</option><option>Consumer Electronics</option>
-                <option>Financial Services</option><option>D2C / Ecommerce</option><option>Other</option>
+                <option>Real Estate</option>
+                <option>Financial Services</option><option>Technology</option><option>D2C / Ecommerce</option><option>Other</option>
               </select>
               <div class="cf-error">Please choose an industry.</div>
             </div>
-            <div class="cf-field" data-validate="website"><label>Website (if live)</label><input type="url" name="website" autocomplete="url" placeholder="https://yourbrand.com" pattern="https?://.+\..+"><div class="cf-error">Enter a valid URL (e.g., https://yourbrand.com).</div></div>
+            <div class="cf-field" data-validate="website"><label for="cf-website">Website (if live)</label><input type="url" id="cf-website" name="website" autocomplete="url" placeholder="https://yourbrand.com" pattern="https?://.+\..+"><div class="cf-error">Enter a valid URL (e.g., https://yourbrand.com).</div></div>
             <div class="cf-actions"><span></span><button class="btn-cf-next" data-next="2" disabled>Next →</button></div>
           </div>
 
           <div class="cf-step" id="cf2">
             <div class="cf-title">Your goals</div>
             <div class="cf-sub">What do you most want to achieve?</div>
-            <div class="cf-field" data-validate="goal"><label>Primary goal</label>
-              <select name="goal" required>
+            <div class="cf-field" data-validate="goal"><label for="cf-goal">Primary goal</label>
+              <select id="cf-goal" name="goal" required>
                 <option value="">Select your primary goal</option>
                 <option>Increase online sales / ROAS</option>
                 <option>Grow social media following</option>
@@ -699,11 +875,14 @@ body{padding-top:52px;}
                 <option>Build marketing automation</option>
                 <option>Scale content production</option>
                 <option>Run influencer campaigns</option>
+                <option>Build or refresh brand identity</option>
+                <option>Build a custom app or CRM</option>
+                <option>Use AI for content or workflows</option>
               </select>
               <div class="cf-error">Please choose a primary goal.</div>
             </div>
-            <div class="cf-field" data-validate="budget"><label>Monthly budget range</label>
-              <select name="budget" required>
+            <div class="cf-field" data-validate="budget"><label for="cf-budget">Monthly budget range</label>
+              <select id="cf-budget" name="budget" required>
                 <option value="">Select your budget range</option>
                 <option>Under ₹50K/month</option>
                 <option>₹50K – ₹2L/month</option>
@@ -713,7 +892,7 @@ body{padding-top:52px;}
               </select>
               <div class="cf-error">Please choose a budget range.</div>
             </div>
-            <div class="cf-field" data-validate="pain"><label>What's your biggest pain right now?</label><textarea name="pain" placeholder="Describe your current challenge in one or two sentences..." required minlength="10"></textarea><div class="cf-error">Please share a short description (10+ characters).</div></div>
+            <div class="cf-field" data-validate="pain"><label for="cf-pain">What's your biggest pain right now?</label><textarea id="cf-pain" name="pain" placeholder="Describe your current challenge in one or two sentences..." required minlength="10"></textarea><div class="cf-error">Please share a short description (10+ characters).</div></div>
             <div class="cf-actions"><button class="btn-cf-back" data-next="1">← Back</button><button class="btn-cf-next" data-next="3" disabled>Next →</button></div>
           </div>
 
@@ -721,25 +900,26 @@ body{padding-top:52px;}
             <div class="cf-title">Contact details</div>
             <div class="cf-sub">Where should we send your strategy plan?</div>
             <div class="cf-row">
-              <div class="cf-field" data-validate="firstName"><label>First name</label><input type="text" name="firstName" autocomplete="given-name" placeholder="First name" required minlength="2"><div class="cf-error">Please enter your first name.</div></div>
-              <div class="cf-field" data-validate="lastName"><label>Last name</label><input type="text" name="lastName" autocomplete="family-name" placeholder="Last name" required minlength="2"><div class="cf-error">Please enter your last name.</div></div>
+              <div class="cf-field" data-validate="firstName"><label for="cf-firstName">First name</label><input type="text" id="cf-firstName" name="firstName" autocomplete="given-name" placeholder="First name" required minlength="2"><div class="cf-error">Please enter your first name.</div></div>
+              <div class="cf-field" data-validate="lastName"><label for="cf-lastName">Last name</label><input type="text" id="cf-lastName" name="lastName" autocomplete="family-name" placeholder="Last name" required minlength="2"><div class="cf-error">Please enter your last name.</div></div>
             </div>
-            <div class="cf-field" data-validate="email"><label>Work email</label><input type="email" name="email" autocomplete="email" placeholder="you@yourbrand.com" required><div class="cf-error">Please enter a valid email address.</div></div>
-            <div class="cf-field" data-validate="phone"><label>WhatsApp number</label><input type="tel" name="phone" autocomplete="tel" placeholder="+91 98218 17273" required><div class="cf-error">Enter a valid phone (10 digits or +country code).</div></div>
-            <div class="cf-field" data-validate="source"><label>How did you hear about us?</label>
-              <select name="source" required><option value="">Select an option</option><option>Instagram</option><option>LinkedIn</option><option>Google</option><option>Referral</option><option>Other</option></select>
+            <div class="cf-field" data-validate="email"><label for="cf-email">Work email</label><input type="email" id="cf-email" name="email" autocomplete="email" placeholder="you@yourbrand.com" required><div class="cf-error">Please enter a valid email address.</div></div>
+            <div class="cf-field" data-validate="phone"><label for="cf-phone">WhatsApp number</label><input type="tel" id="cf-phone" name="phone" autocomplete="tel" placeholder="+91 98218 17273" required><div class="cf-error">Enter a valid phone (10 digits or +country code).</div></div>
+            <div class="cf-field" data-validate="source"><label for="cf-source">How did you hear about us?</label>
+              <select id="cf-source" name="source" required><option value="">Select an option</option><option>Instagram</option><option>LinkedIn</option><option>Google</option><option>Referral</option><option>Other</option></select>
               <div class="cf-error">Please choose an option.</div>
             </div>
-            <div class="cf-actions"><button class="btn-cf-back" data-next="2">← Back</button><button class="btn-cf-next" data-next="4" disabled>Submit brief ↗</button></div>
+            <div class="cf-actions"><button class="btn-cf-back" data-next="2">← Back</button><button class="btn-cf-next" data-next="4" id="cfSend" disabled><span>Submit brief</span> <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></button></div>
+            <div class="cf-fail" id="cfFail" role="alert" hidden>Sorry, your brief did not go through. Everything you typed is still here, so please try again, or reach us on <a href="https://api.whatsapp.com/send/?phone=%2B919821817273" target="_blank" rel="noopener">WhatsApp</a> or at <a href="mailto:hello@swytch.studio">hello@swytch.studio</a>.</div>
           </div>
 
           <div class="cf-step" id="cf4">
             <div class="cf-success">
-              <div class="cfs-icon">🎉</div>
-              <div class="cfs-title">Brief received!</div>
-              <div class="cfs-sub">We'll review your details and get back within one business day with a personalised plan — not a generic deck.<br><br>Connect on WhatsApp for faster responses.</div>
+              <div class="cfs-icon"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></div>
+              <div class="cfs-title" id="cfDone" tabindex="-1">Brief received!</div>
+              <div class="cfs-sub">We'll review your details and get back within one business day with a personalised plan, not a generic deck.<br><br>Connect on WhatsApp for faster responses.</div>
               <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-                <button style="display:inline-flex;align-items:center;gap:7px;background:var(--c-orange);color:#fff;font-size:14px;font-weight:600;padding:12px 22px;border-radius:var(--r-pill);border:none;cursor:pointer;" onclick="window.open('https://api.whatsapp.com/send/?phone=%2B919821817273')">Chat on WhatsApp ↗</button>
+                <button style="display:inline-flex;align-items:center;gap:7px;background:var(--c-orange);color:#fff;font-size:14px;font-weight:600;padding:12px 22px;border-radius:var(--r-pill);border:none;cursor:pointer;" onclick="window.open('https://api.whatsapp.com/send/?phone=%2B919821817273')">Chat on WhatsApp <svg class="ic" aria-hidden="true" focusable="false"><use href="#i-out"/></svg></button>
               </div>
             </div>
           </div>
@@ -754,62 +934,92 @@ body{padding-top:52px;}
 const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('[data-anim]').forEach(el=>io.observe(el));
 
-// ── NOTIFICATION-STACK FEATURES ────────────────────────────────────────
-const panels=document.querySelectorAll('.feature-panel');
-const navItems=document.querySelectorAll('.fn-item');
-const featurePanelsEl=document.getElementById('featurePanels');
-const n=panels.length;
+// ── SERVICES: ACTIVE TAB FOLLOWS SCROLL ────────────────────────────────
+// Tabs are plain #slug links to normal-flow blocks, so they work without this script.
+(function(){
+  const sec=document.getElementById('features'), rail=document.getElementById('svcRail'), track=document.getElementById('fnItems');
+  if(!sec||!rail||!track) return;
+  const ink=track.querySelector('.fn-ink'), siteNav=document.getElementById('site-nav');
+  const tabs=[...track.querySelectorAll('.fn-item')], panels=tabs.map(t=>document.getElementById(t.hash.slice(1)));
+  const calm=matchMedia('(prefers-reduced-motion:reduce)'), narrow=matchMedia('(max-width:960px)');
+  let current=-1, lock=-1, lockTimer, queued=false;
 
-function activatePanel(idx){
-  navItems.forEach((el,i)=>el.classList.toggle('active',i===idx));
-  panels.forEach((p,i)=>{
-    const stack=(i-idx+n)%n;
-    p.dataset.stack=stack;
-    p.classList.toggle('active',stack===0);
-  });
-  const active=panels[idx];
-  const isMobile=window.matchMedia('(max-width:960px)').matches;
-  if(active && featurePanelsEl){
-    if(isMobile) featurePanelsEl.style.minHeight='';
-    else featurePanelsEl.style.minHeight=(active.offsetHeight+140)+'px';
+  function moveInk(){
+    const name=tabs[current].firstElementChild.getBoundingClientRect(), box=track.getBoundingClientRect();
+    const y=narrow.matches?box.height-2:name.bottom-box.top+3;
+    ink.style.transform='translate('+(name.left-box.left+track.scrollLeft)+'px,'+y+'px) scaleX('+name.width/100+')';
   }
-}
-
-navItems.forEach(el=>el.addEventListener('click',()=>activatePanel(+el.dataset.target)));
-
-function activateFromHash(){
-  const hash=(window.location.hash||'').replace('#','').trim();
-  if(!hash) return false;
-  // service-01..service-08 anchor format
-  const svcMatch=hash.match(/^service-0?(\d+)$/i);
-  if(svcMatch){
-    const idx=parseInt(svcMatch[1],10)-1;
-    if(idx>=0 && idx<panels.length){
-      activatePanel(idx);
-      const featSection=document.getElementById('features');
-      if(featSection) setTimeout(()=>featSection.scrollIntoView({behavior:'smooth',block:'start'}),50);
-      return true;
+  function setActive(i){
+    if(i===current) return;
+    current=i;
+    tabs.forEach((t,k)=>{t.classList.toggle('active',k===i); if(k===i) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current');});
+    panels.forEach((p,k)=>p.classList.toggle('active',k===i));
+    moveInk();
+    if(narrow.matches){
+      const t=tabs[i].getBoundingClientRect(), b=track.getBoundingClientRect();
+      track.scrollTo({left:track.scrollLeft+t.left-b.left-(b.width-t.width)/2,behavior:calm.matches?'auto':'smooth'});
     }
   }
-  // legacy slug format (content-creation, etc.)
-  const match=document.querySelector('.fn-item[data-slug="'+hash+'"]');
-  if(!match) return false;
-  activatePanel(+match.dataset.target);
-  const featSection=document.getElementById('features');
-  if(featSection) setTimeout(()=>featSection.scrollIntoView({behavior:'smooth',block:'start'}),50);
-  return true;
-}
-
-if(!activateFromHash()) activatePanel(0);
-window.addEventListener('hashchange',activateFromHash);
-window.addEventListener('resize',()=>{
-  const active=document.querySelector('.feature-panel[data-stack="0"]');
-  const isMobile=window.matchMedia('(max-width:960px)').matches;
-  if(active && featurePanelsEl){
-    if(isMobile) featurePanelsEl.style.minHeight='';
-    else featurePanelsEl.style.minHeight=(active.offsetHeight+140)+'px';
+  function update(){
+    queued=false;
+    // Phone: the bar sits below the site nav while that is showing, and at the top once it hides
+    const stuck=narrow.matches&&rail.parentElement.getBoundingClientRect().top<52;
+    rail.classList.toggle('under-nav',stuck&&!!siteNav&&navShown());
+    if(lock>-1){setActive(lock);return;}
+    const line=innerHeight*.42;
+    let i=0;
+    panels.forEach((p,k)=>{if(p.getBoundingClientRect().top<=line) i=k;});
+    setActive(i);
   }
-});
+  function navShown(){return siteNav.getBoundingClientRect().bottom>26;}
+  function queue(){if(!queued){queued=true;requestAnimationFrame(update);}}
+  function release(){clearTimeout(lockTimer);lock=-1;document.documentElement.style.scrollBehavior='';queue();}
+
+  // Click: the browser follows the link itself (history, focus, deep link); we only ask for a smooth ride
+  sec.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+    const i=panels.findIndex(p=>p.id===a.hash.slice(1)); if(i<0) return;
+    clearTimeout(lockTimer); lock=i; setActive(i);
+    if(!calm.matches) document.documentElement.style.scrollBehavior='smooth';
+    lockTimer=setTimeout(release,1400);
+  });
+  addEventListener('scrollend',()=>{if(lock>-1) release();});
+  ['wheel','touchstart'].forEach(t=>addEventListener(t,()=>{if(lock>-1) release();},{passive:true}));
+  addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',()=>{if(current>-1) moveInk();queue();});
+  if(siteNav) siteNav.addEventListener('transitionend',queue);
+
+  update();
+  sec.classList.add('svc-live');
+  // Web fonts can move the blocks after a deep link has landed: settle once, unless the reader has moved
+  let moved=false;
+  ['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,()=>{moved=true;},{passive:true,once:true}));
+  function settle(){
+    moveInk();
+    const p=panels.find(x=>x.id===location.hash.slice(1));
+    if(p&&!moved) p.scrollIntoView();
+    queue();
+  }
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(settle);
+  addEventListener('load',settle);
+
+  // Custom Tech: fourteen tabs collapse into one dashboard, once
+  const stage=document.getElementById('ctStage');
+  if(stage&&!calm.matches&&'IntersectionObserver' in window&&stage.getBoundingClientRect().bottom>0){
+    const w=stage.clientWidth, h=stage.clientHeight, small=innerWidth<=600, cols=small?4:5, rows=small?4:3;
+    [...stage.querySelectorAll('.ct-tab')].forEach((t,i)=>{
+      const c=i%cols, r=Math.floor(i/cols);
+      t.style.setProperty('--i',i);
+      t.style.setProperty('--x',((c+.5)/cols-.5)*w*.98+(r%2?1:-1)*(small?3:10)+'px');
+      t.style.setProperty('--y',((r+.5)/rows-.5)*h*.9+(c%2?1:-1)*(small?4:9)+'px');
+      t.style.setProperty('--r',((i*5)%7-3)+'deg');
+    });
+    stage.classList.add('ct-armed');
+    const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();stage.classList.add('ct-play');}},{threshold:.6});
+    o.observe(stage);
+    stage.addEventListener('animationend',e=>{if(e.animationName==='ctDash') stage.classList.remove('ct-armed','ct-play');});
+  }
+})();
 
 // ── CHART BARS (skipped — metrics section removed) ─────────────────────
 
@@ -909,25 +1119,94 @@ document.querySelectorAll('.btn-cf-next,.btn-cf-back').forEach(btn=>{
   if(!n) return;
   btn.addEventListener('click',()=>{
     // If moving forward, force-validate current step; if invalid, mark all touched and block
+    if(cfSending) return;
     if(n>cfStep){
       const stepEl=document.getElementById('cf'+cfStep);
       stepEl.querySelectorAll('.cf-field[data-validate]').forEach(f=>{f.dataset.touched='1';});
       if(!validateStep(cfStep)) return;
     }
+    if(n===4){cfSubmit();return;}
     cfGoTo(n);
   });
 });
+// ── SEND THE BRIEF ─────────────────────────────────────────────────────
+// Same two endpoints as the contact page. "Brief received!" only shows once FormSubmit confirms.
+const CF_EMAIL_ENDPOINT='https://formsubmit.co/ajax/rajshah@swytch.studio';
+const CF_SHEET_ENDPOINT='https://script.google.com/macros/s/AKfycbzzntMzch840xgzorlSnNzEdGmHVsh54b6c_MaTwsZN1CN2Iq03wBXO6n-at_eOxiF3/exec';
+let cfSending=false, cfSheetSent='';
+function cfVal(name){const el=document.getElementById('cf-'+name);return el?(el.value||'').trim():'';}
+function cfBusy(on){
+  cfSending=on;
+  const btn=document.getElementById('cfSend');
+  btn.disabled=on;
+  btn.querySelector('span').textContent=on?'Sending…':'Submit brief';
+  document.querySelectorAll('#cf3 .btn-cf-back').forEach(b=>{b.disabled=on;});
+}
+async function cfSubmit(){
+  if(cfSending) return;
+  const fail=document.getElementById('cfFail');
+  fail.hidden=true;
+  cfBusy(true);
+  const lead={
+    name:(cfVal('firstName')+' '+cfVal('lastName')).trim(),
+    brand:cfVal('brand'),
+    need:cfVal('goal'),
+    budget:cfVal('budget'),
+    details:cfVal('pain')+'\n\nIndustry: '+cfVal('industry')+'\nWebsite: '+(cfVal('website')||'Not given')+'\nHeard about us: '+cfVal('source')+'\nSource page: Services',
+    email:cfVal('email'),
+    phone:cfVal('phone')
+  };
+  // Sheet row: fire and forget. A retry of the same brief does not add a second row.
+  const row=JSON.stringify(lead);
+  if(row!==cfSheetSent){
+    cfSheetSent=row;
+    fetch(CF_SHEET_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:row}).catch(()=>{cfSheetSent='';});
+  }
+  let ok=false;
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),25000);
+  try{
+    const res=await fetch(CF_EMAIL_ENDPOINT,{
+      method:'POST',signal:ctl.signal,
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(Object.assign({},lead,{_subject:'New Swytch lead — '+lead.brand,_replyto:lead.email,_template:'box',_captcha:'false'}))
+    });
+    const out=await res.json();
+    ok=res.ok&&String(out.success).toLowerCase()!=='false';
+  }catch(err){ok=false;}
+  clearTimeout(timer);
+  cfBusy(false);
+  if(ok){
+    document.getElementById('cfPicked').textContent='';
+    cfGoTo(4);
+    document.getElementById('cfDone').focus({preventScroll:true});
+  }else fail.hidden=false;
+}
+
+// ── "TALK TO US ABOUT ..." BUTTONS ─────────────────────────────────────
+(function(){
+  const goal=document.getElementById('cf-goal'), picked=document.getElementById('cfPicked'), card=document.getElementById('cfCard'), section=document.getElementById('contact');
+  document.querySelectorAll('.fp-cta').forEach(a=>a.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey) return;
+    e.preventDefault();
+    if(cfStep<4&&!cfSending){
+      goal.value=a.dataset.goal;
+      goal.closest('.cf-field').classList.remove('invalid');
+      picked.textContent='Primary goal set: '+a.dataset.goal;
+      validateStep(cfStep);
+    }
+    if(location.hash!=='#contact') history.pushState(null,'','#contact');
+    const stacked=matchMedia('(max-width:960px)').matches, calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    // Touch: focus the card, so the keyboard does not jump up over the form
+    const field=document.querySelector('.cf-step.active input,.cf-step.active select');
+    (matchMedia('(pointer:fine)').matches&&field?field:card).focus({preventScroll:true});
+    (stacked?card:section).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  }));
+  goal.addEventListener('change',()=>{picked.textContent='';});
+})();
+
 // Initial validation state
 validateStep(1);
 
-// ── LIVE VALUES TICKER (guarded — metrics section removed) ────────────
-const _lvRoas=document.getElementById('lv-roas');
-if(_lvRoas){
-  setInterval(()=>{
-    const r=(3.2+Math.random()*.4).toFixed(1);
-    _lvRoas.textContent=r+'×';
-  },5000);
-}
 </script>
 
 <!-- ════════════════════════════════════════════
