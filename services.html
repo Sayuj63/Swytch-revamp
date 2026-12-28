@@ -730,7 +730,8 @@ body{padding-top:52px;}
               <select name="source" required><option value="">Select an option</option><option>Instagram</option><option>LinkedIn</option><option>Google</option><option>Referral</option><option>Other</option></select>
               <div class="cf-error">Please choose an option.</div>
             </div>
-            <div class="cf-actions"><button class="btn-cf-back" data-next="2">← Back</button><button class="btn-cf-next" data-next="4" disabled>Submit brief ↗</button></div>
+            <div class="cf-actions"><button class="btn-cf-back" data-next="2">← Back</button><button class="btn-cf-next" data-next="4" id="cfSend" disabled>Submit brief ↗</button></div>
+            <div id="cfFail" role="alert" hidden style="margin-top:16px;padding:14px 16px;border:1px solid #D93025;border-radius:14px;background:#fff;font-size:14px;line-height:1.55;">Sorry, your brief did not go through. Everything you typed is still here, so please try again, or reach us on <a style="font-weight:600;text-decoration:underline;" href="https://api.whatsapp.com/send/?phone=%2B919821817273" target="_blank" rel="noopener">WhatsApp</a> or at <a style="font-weight:600;text-decoration:underline;" href="mailto:hello@swytch.studio">hello@swytch.studio</a>.</div>
           </div>
 
           <div class="cf-step" id="cf4">
@@ -909,14 +910,67 @@ document.querySelectorAll('.btn-cf-next,.btn-cf-back').forEach(btn=>{
   if(!n) return;
   btn.addEventListener('click',()=>{
     // If moving forward, force-validate current step; if invalid, mark all touched and block
+    if(cfSending) return;
     if(n>cfStep){
       const stepEl=document.getElementById('cf'+cfStep);
       stepEl.querySelectorAll('.cf-field[data-validate]').forEach(f=>{f.dataset.touched='1';});
       if(!validateStep(cfStep)) return;
     }
+    if(n===4){cfSubmit();return;}
     cfGoTo(n);
   });
 });
+// ── SEND THE BRIEF ─────────────────────────────────────────────────────
+// Same two endpoints as the contact page. "Brief received!" only shows once FormSubmit confirms.
+const CF_EMAIL_ENDPOINT='https://formsubmit.co/ajax/rajshah@swytch.studio';
+const CF_SHEET_ENDPOINT='https://script.google.com/macros/s/AKfycbzzntMzch840xgzorlSnNzEdGmHVsh54b6c_MaTwsZN1CN2Iq03wBXO6n-at_eOxiF3/exec';
+let cfSending=false, cfSheetSent='';
+function cfVal(name){const el=document.querySelector('#contact [name="'+name+'"]');return el?(el.value||'').trim():'';}
+function cfBusy(on){
+  cfSending=on;
+  const btn=document.getElementById('cfSend');
+  btn.disabled=on;
+  btn.textContent=on?'Sending…':'Submit brief ↗';
+  document.querySelectorAll('#cf3 .btn-cf-back').forEach(b=>{b.disabled=on;});
+}
+async function cfSubmit(){
+  if(cfSending) return;
+  const fail=document.getElementById('cfFail');
+  fail.hidden=true;
+  cfBusy(true);
+  const lead={
+    name:(cfVal('firstName')+' '+cfVal('lastName')).trim(),
+    brand:cfVal('brand'),
+    need:cfVal('goal'),
+    budget:cfVal('budget'),
+    details:cfVal('pain')+'\n\nIndustry: '+cfVal('industry')+'\nWebsite: '+(cfVal('website')||'Not given')+'\nHeard about us: '+cfVal('source')+'\nSource page: Services',
+    email:cfVal('email'),
+    phone:cfVal('phone')
+  };
+  // Sheet row: fire and forget. A retry of the same brief does not add a second row.
+  const row=JSON.stringify(lead);
+  if(row!==cfSheetSent){
+    cfSheetSent=row;
+    fetch(CF_SHEET_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:row}).catch(()=>{cfSheetSent='';});
+  }
+  let ok=false;
+  const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),25000);
+  try{
+    const res=await fetch(CF_EMAIL_ENDPOINT,{
+      method:'POST',signal:ctl.signal,
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(Object.assign({},lead,{_subject:'New Swytch lead — '+lead.brand,_replyto:lead.email,_template:'box',_captcha:'false'}))
+    });
+    const out=await res.json();
+    ok=res.ok&&String(out.success).toLowerCase()!=='false';
+  }catch(err){ok=false;}
+  clearTimeout(timer);
+  cfBusy(false);
+  if(ok){
+    cfGoTo(4);
+  }else fail.hidden=false;
+}
+
 // Initial validation state
 validateStep(1);
 
