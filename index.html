@@ -7,8 +7,8 @@
 <!-- Open Graph -->
 <meta property="og:site_name" content="Swytch Studio">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Swytch Studio: Creative | AI | Marketing | Tech">
-<meta property="og:description" content="Mumbai-based creative, AI and marketing studio helping fashion, D2C and retail brands scale through branding, Shopify, content and technology.">
+<meta property="og:title" content="Swytch Studio | Marketing and Technology Company in Mumbai">
+<meta property="og:description" content="Swytch Studio is a Mumbai marketing and technology company. Brand, content, ads, websites, apps and automation from one team, for growing brands across India.">
 <link rel="canonical" href="https://www.swytch.studio/">
 <meta property="og:url" content="https://www.swytch.studio/">
 <meta property="og:image" content="https://www.swytch.studio/Swytch%20official%20logo-02%201.png">
@@ -16,13 +16,17 @@
 <meta property="og:image:height" content="630">
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Swytch Studio: Creative | AI | Marketing | Tech">
-<meta name="twitter:description" content="Mumbai-based creative, AI and marketing studio helping fashion, D2C and retail brands scale through branding, Shopify, content and technology.">
+<meta name="twitter:title" content="Swytch Studio | Marketing and Technology Company in Mumbai">
+<meta name="twitter:description" content="Swytch Studio is a Mumbai marketing and technology company. Brand, content, ads, websites, apps and automation from one team, for growing brands across India.">
 <meta name="twitter:image" content="https://www.swytch.studio/Swytch%20official%20logo-02%201.png">
-<title>Marketing & Tech Agency for Fashion, D2C & Retail Brands</title>
-<meta name="description" content="We help fashion, retail and ecommerce brands grow with AI content, branding, Shopify, social media, influencer marketing and creative technology.">
+<title>Swytch Studio | Marketing and Technology Company in Mumbai</title>
+<meta name="description" content="Swytch Studio is a Mumbai marketing and technology company. Brand, content, ads, websites, apps and automation from one team, for growing brands across India.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap');
+/* Arial sized to match Inter, so the first screen does not jump when the web font arrives */
+@font-face{font-family:'Inter Fallback';font-weight:100 399;src:local('Arial'),local('ArialMT');size-adjust:104.7%;ascent-override:92.5%;descent-override:23.0%;line-gap-override:0%;}
+@font-face{font-family:'Inter Fallback';font-weight:400 699;src:local('Arial'),local('ArialMT');size-adjust:106.8%;ascent-override:90.7%;descent-override:22.6%;line-gap-override:0%;}
+@font-face{font-family:'Inter Fallback';font-weight:700 900;src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:103.5%;ascent-override:93.6%;descent-override:23.3%;line-gap-override:0%;}
 
 /* ══════════════════════════════════════════════════════
    DESIGN TOKENS
@@ -79,7 +83,7 @@
 ══════════════════════════════════════════════════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;font-size:16px;overflow-x:hidden;}
-body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--c-bg);color:var(--c-ink);overflow-x:hidden;}
+body{font-family:'Inter','Inter Fallback',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--c-bg);color:var(--c-ink);overflow-x:hidden;overflow-x:clip;}
 a{color:inherit;text-decoration:none;}
 img{display:block;max-width:100%;}
 button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
@@ -180,13 +184,19 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
   padding:120px var(--sp) 80px;
   position:relative;overflow:hidden;
 }
-/* Ambient glow */
+/* Ambient glow: the inner layer drifts, the outer one leans to the cursor on desktop */
 .hero-glow{
-  position:absolute;top:-10%;left:50%;transform:translateX(-50%);
-  width:900px;height:700px;
-  background:radial-gradient(ellipse,rgba(255,107,26,.07) 0%,rgba(255,107,26,.02) 45%,transparent 70%);
-  pointer-events:none;animation:float 8s ease-in-out infinite;
+  position:absolute;top:calc(50% - 420px);left:calc(50% - 550px);width:1100px;height:800px;
+  pointer-events:none;
+  transform:translate3d(var(--gx,0),var(--gy,0),0);transition:transform .9s var(--ease-out);
 }
+.hero-glow::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(closest-side,rgba(255,107,26,.13) 0%,rgba(255,107,26,.045) 50%,transparent 100%);
+  animation:glow-drift 16s ease-in-out infinite alternate;
+}
+@keyframes glow-drift{from{transform:translate(-14%,-7%) scale(.95);}to{transform:translate(14%,8%) scale(1.08);}}
+@media(max-width:600px){.hero-glow{top:-60px;left:calc(50% - 280px);width:560px;height:520px;}}
 /* Dot grid */
 .hero-grid{
   position:absolute;inset:0;
@@ -206,24 +216,6 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
 .hero-ring:nth-child(2){width:820px;height:820px;animation-direction:reverse;animation-duration:60s;border-color:rgba(255,107,26,.05);}
 .hero-content{position:relative;z-index:1;max-width:980px;}
 
-/* Floating badge */
-.hero-badge{
-  display:inline-flex;align-items:center;gap:8px;
-  padding:7px 18px;border-radius:var(--r-pill);
-  margin-bottom:36px;
-  background:rgba(255,255,255,.95);
-  backdrop-filter:saturate(200%) blur(16px);
-  -webkit-backdrop-filter:saturate(200%) blur(16px);
-  border:0.5px solid var(--c-orange-bd);
-  box-shadow:0 2px 16px rgba(255,107,26,.10),0 0 0 1px rgba(255,107,26,.06);
-  animation:float 4s ease-in-out infinite;
-}
-.badge-pulse{
-  width:7px;height:7px;border-radius:50%;background:var(--c-orange);
-  animation:pulse-glow 2.5s ease-in-out infinite;
-}
-.badge-text{font-size:var(--t-xs);font-weight:600;letter-spacing:.5px;color:var(--c-orange);}
-
 .hero-headline{
   font-size:var(--t-display);font-weight:800;
   letter-spacing:-2.5px;line-height:1.15;color:var(--c-ink);
@@ -231,7 +223,18 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
   text-wrap:balance;
 }
 .hero-headline .accent{color:var(--c-orange);}
-.hero-headline .underline-wrap{display:inline;}
+/* Headline words rise from a mask, then the square full stop pops in. CSS only, so it never waits for JS */
+.hw{display:inline-block;clip-path:inset(-.06em -.1em -.1em);}
+.hw>span{display:inline-block;animation:hw-up .55s var(--ease-out) backwards;}
+.hw:nth-of-type(2)>span{animation-delay:.09s;}
+.accent .hw>span{animation-delay:.18s;}
+.hw-end{white-space:nowrap;}
+.hw-end .hw>span{animation-delay:.27s;}
+.hero-dot{display:inline-block;width:.15em;height:.15em;margin-left:.07em;background:var(--c-orange);animation:dot-pop .35s var(--ease-spring) .78s backwards;}
+.hero-sub,.hero-stats{animation:hero-rise .6s var(--ease-out) backwards;}
+@keyframes hw-up{from{transform:translateY(120%);}}
+@keyframes dot-pop{from{transform:scale(0);}}
+@keyframes hero-rise{from{transform:translateY(16px);}}
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
 .hero-sub{
   font-size:var(--t-lg);font-weight:300;line-height:1.65;
@@ -272,7 +275,11 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
   border-bottom:0.5px solid var(--c-rule-lt);
   overflow:hidden;
 }
-.ticker-track{display:flex;gap:0;width:max-content;animation:ticker 28s linear infinite;}
+.ticker-label{text-align:center;font-size:10px;font-weight:700;letter-spacing:3px;color:var(--c-orange);text-transform:uppercase;margin-bottom:14px;}
+.ticker-group{display:flex;flex:0 0 auto;justify-content:space-around;min-width:100vw;}
+.ticker-track{display:flex;gap:0;width:max-content;animation:ticker 60s linear infinite;}
+.ticker-mask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);}
+.ticker-mask:hover .ticker-track{animation-play-state:paused;}
 .ticker-item{
   white-space:nowrap;padding:0 40px;
   font-size:var(--t-xs);font-weight:600;letter-spacing:2px;
@@ -301,6 +308,29 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
 .pos-name{font-size:16px;font-weight:700;color:var(--c-ink);letter-spacing:-0.3px;}
 .pos-desc{font-size:var(--t-sm);color:var(--c-sub);line-height:1.6;}
 
+/* Desktop scroll panel (class added by script) */
+.pos-rail{display:none;}
+#positioning.pin{padding-top:0;padding-bottom:0;text-align:left;}
+.pin .pos-stage{--h:min(100vh - 80px,600px);position:sticky;top:calc((100vh - var(--h))/2);height:var(--h);display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.pin .pos-run{height:calc(min(100vh - 80px,600px) + 105vh);}
+.pin hr.rule{display:none;}
+.pin .pos-headline .accent{display:block;}
+.pin .pos-body{margin:0;}
+.pin .pos-rail{display:flex;gap:8px;margin-top:36px;}
+.pos-rail i{width:44px;height:3px;border-radius:3px;background:linear-gradient(var(--c-orange),var(--c-orange)) no-repeat var(--c-rule);background-size:0 100%;transition:background-size .45s var(--ease-out);}
+.pos-rail i.on{background-size:100% 100%;}
+.pin .pos-cards{display:block;position:relative;height:min(100%,440px);margin:0;}
+#positioning.pin .pos-card{
+  position:absolute;inset:0;padding:48px 44px;justify-content:flex-end;gap:16px;
+  opacity:1;transform:none;transition:opacity .45s var(--ease-out),transform .55s var(--ease-out);transition-delay:0s!important;
+}
+#positioning.pin .pos-card.is-next{opacity:0;transform:translateY(56px);}
+#positioning.pin .pos-card.is-past{opacity:0;transform:translateY(-56px);}
+.pin .pos-icon{width:72px;height:72px;margin-bottom:auto;border-radius:var(--r-lg);background:var(--c-orange-lt);display:flex;align-items:center;justify-content:center;}
+.pin .pos-icon svg{width:34px;height:34px;}
+.pin .pos-name{font-size:clamp(26px,2.6vw,36px);font-weight:800;letter-spacing:-1.2px;line-height:1.12;}
+.pin .pos-desc{font-size:18px;max-width:30em;}
+
 /* ══════════════════════════════════════════════════════
    SERVICES — Horizontal scroll snap cards (Apple-style)
 ══════════════════════════════════════════════════════ */
@@ -320,7 +350,6 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
   scroll-padding-right:clamp(24px,5vw,80px);
   overflow-x:auto;
   scroll-snap-type:x mandatory;
-  scroll-behavior:smooth;
   -webkit-overflow-scrolling:touch;
   scrollbar-width:none;
 }
@@ -341,15 +370,7 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
   position:relative;overflow:hidden;
   cursor:pointer;
 }
-.svc-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2.5px;
-  background:linear-gradient(90deg,var(--c-orange) 0%,rgba(255,107,26,.15) 100%);
-  transform:scaleX(0);transform-origin:left;
-  transition:transform .4s var(--ease-out);
-  border-radius:var(--r-xl) var(--r-xl) 0 0;
-}
-.svc-card:hover{transform:translateY(-6px);box-shadow:var(--gl-sh-lg);background:#FFFFFF;backdrop-filter:var(--gl-blur);-webkit-backdrop-filter:var(--gl-blur);}
-.svc-card:hover::before{transform:scaleX(1);}
+.svc-card:hover,.svc-card:focus-visible{transform:translateY(-6px);box-shadow:var(--gl-sh-lg);background:#FFFFFF;backdrop-filter:var(--gl-blur);-webkit-backdrop-filter:var(--gl-blur);}
 
 /* Card number — large ghost */
 .svc-num{
@@ -358,7 +379,7 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
   color:rgba(0,0,0,.04);line-height:1;
   transition:color .3s;pointer-events:none;
 }
-.svc-card:hover .svc-num{color:rgba(255,107,26,.07);}
+.svc-card:hover .svc-num,.svc-card:focus-visible .svc-num{color:rgba(255,107,26,.07);}
 
 .svc-icon-wrap{
   width:48px;height:48px;border-radius:var(--r-md);
@@ -367,19 +388,29 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
   color:var(--c-orange);
   transition:background .3s,transform .3s var(--ease-spring);
 }
-.svc-card:hover .svc-icon-wrap{background:rgba(255,107,26,.13);transform:scale(1.08) rotate(-3deg);}
+.svc-card:hover .svc-icon-wrap,.svc-card:focus-visible .svc-icon-wrap{background:rgba(255,107,26,.13);transform:scale(1.08) rotate(-3deg);}
 .svc-icon-wrap svg{width:22px;height:22px;}
-.svc-name{font-size:18px;font-weight:700;letter-spacing:-0.4px;color:var(--c-ink);min-height:44px;display:flex;align-items:center;}
-.svc-desc{font-size:var(--t-sm);line-height:1.65;color:var(--c-sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(1.65em * 3);}
+.svc-name{position:relative;font-size:18px;font-weight:700;letter-spacing:-0.4px;color:var(--c-ink);min-height:44px;display:flex;align-items:center;}
+.svc-desc{font-size:var(--t-sm);line-height:1.65;color:var(--c-sub);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;min-height:calc(1.65em * 4);}
 .svc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;min-height:56px;align-content:flex-start;}
 .svc-tag{font-size:10px;font-weight:600;letter-spacing:.3px;color:var(--c-muted);padding:4px 10px;border:0.5px solid var(--c-rule);border-radius:var(--r-pill);background:rgba(255,255,255,.7);backdrop-filter:blur(4px);}
-.svc-arrow{
-  display:flex;align-items:center;gap:5px;
-  font-size:12px;font-weight:600;color:var(--c-orange);
-  margin-top:6px;opacity:0;transform:translateX(-8px);
-  transition:opacity .3s,transform .3s var(--ease-out);
+.svc-name::after{
+  content:'';position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:var(--c-orange);
+  transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out);
 }
-.svc-card:hover .svc-arrow{opacity:1;transform:translateX(0);}
+.svc-card:hover .svc-name::after,.svc-card:focus-visible .svc-name::after{transform:scaleX(1);}
+.svc-card:focus-visible{outline:2px solid var(--c-orange);outline-offset:3px;}
+.svc-arrow{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--c-orange);margin-top:6px;}
+.svc-arrow svg{transition:transform .3s var(--ease-out);}
+.svc-card:hover .svc-arrow svg,.svc-card:focus-visible .svc-arrow svg{transform:translateX(4px);}
+/* Tags slide in on hover and keyboard focus. Touch and reduced motion always show them */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .svc-tag{opacity:0;transform:translateY(12px);transition:opacity .3s var(--ease-out),transform .35s var(--ease-out);}
+  .svc-tag:nth-child(2){transition-delay:.05s;}
+  .svc-tag:nth-child(3){transition-delay:.1s;}
+  .svc-tag:nth-child(4){transition-delay:.15s;}
+  .svc-card:hover .svc-tag,.svc-card:focus-visible .svc-tag{opacity:1;transform:none;}
+}
 
 /* Scroll nav buttons */
 .scroll-nav{
@@ -472,21 +503,27 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
 /* ── Infinite logo marquee ── */
 .marquee-wrap{overflow:hidden;width:100%;display:flex;flex-direction:column;gap:14px;margin-bottom:0;}
 .marquee-track{overflow:hidden;width:100%;}
-.marquee-inner{display:flex;gap:12px;width:max-content;will-change:transform;}
+.marquee-inner{display:flex;width:max-content;will-change:transform;}
 .marquee-ltr .marquee-inner{animation:mq-ltr 40s linear infinite;}
 .marquee-rtl .marquee-inner{animation:mq-rtl 40s linear infinite;}
 .marquee-wrap.paused .marquee-inner,
 .marquee-wrap:hover .marquee-inner{animation-play-state:paused;}
 .logo-tile{
-  flex:0 0 160px;width:160px;height:88px;
+  flex:0 0 160px;width:160px;height:88px;margin-right:12px;
   background:var(--c-bg);
   border:1px solid var(--c-rule);
   border-radius:14px;
   display:flex;align-items:center;justify-content:center;
   padding:14px 18px;box-sizing:border-box;overflow:hidden;
 }
-.logo-tile.dark{background:#000;}
 .logo-tile img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;}
+/* Grey by default, full colour on hover. The dark tile holds a white logo: at rest it is inverted on white */
+.logo-tile{transition:background .3s,border-color .3s;}
+.logo-tile img{filter:grayscale(1);opacity:.7;transition:filter .3s,opacity .3s;}
+.logo-tile.dark img{filter:grayscale(1) invert(1);}
+.logo-tile:hover{border-color:var(--c-orange-bd);}
+.logo-tile:hover img,.logo-tile.dark:hover img{filter:none;opacity:1;}
+.logo-tile.dark:hover{background:#000;}
 @keyframes mq-ltr{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
 @keyframes mq-rtl{0%{transform:translateX(-50%);}100%{transform:translateX(0);}}
 .partner-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 28px;margin-top:44px;padding-top:32px;border-top:0.5px solid var(--c-rule-lt);}
@@ -596,16 +633,23 @@ button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;}
 .test-hl-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:48px;}
 .test-hl{font-size:var(--t-sec);font-weight:800;letter-spacing:-.8px;color:var(--c-ink);}
 .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-.test-marquee-wrap{overflow:hidden;width:100%;position:relative;}
-.test-marquee-wrap::before,.test-marquee-wrap::after{
-  content:'';position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;
-}
-.test-marquee-wrap::before{left:0;background:linear-gradient(to right,var(--c-bg-2),transparent);}
-.test-marquee-wrap::after{right:0;background:linear-gradient(to left,var(--c-bg-2),transparent);}
-.test-marquee-inner{display:flex;gap:16px;width:max-content;will-change:transform;animation:test-mq 80s linear infinite;}
-.test-marquee-wrap:hover .test-marquee-inner{animation-play-state:paused;}
-.test-marquee-inner .t-card{flex:0 0 380px;max-width:380px;}
-@keyframes test-mq{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+/* Slider: native scroll-snap track, so it swipes and works without JS */
+.ts-track{display:flex;gap:16px;margin:-20px -16px 0;padding:20px 16px 32px;scroll-padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r-xl);}
+.ts-track::-webkit-scrollbar{display:none;}
+.ts-track:focus-visible{outline:2px solid var(--c-orange);outline-offset:-4px;}
+.ts-track .t-card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;background:var(--c-bg);}
+.ts-track .t-card:hover{box-shadow:var(--gl-sh);}
+.ts-nav{display:flex;gap:10px;}
+.ts-nav[hidden],.ts-bar[hidden]{display:none;}
+.ts-nav .scroll-btn{background:var(--c-bg);}
+.ts-nav .scroll-btn:hover{background:var(--c-ink);}
+.ts-nav .scroll-btn:focus-visible{outline:2px solid var(--c-orange);outline-offset:3px;}
+.ts-play .i-play,.ts-play.is-off .i-pause{display:none;}
+.ts-play.is-off .i-play{display:block;}
+.ts-bar{height:2px;border-radius:2px;background:var(--c-rule);overflow:hidden;}
+.ts-bar span{display:block;height:100%;background:var(--c-orange);transform:scaleX(0);transform-origin:left;}
+@media(max-width:960px){.ts-track .t-card{flex-basis:calc((100% - 16px)/2);}}
+@media(max-width:600px){.ts-track .t-card{flex-basis:88%;padding:26px 22px;}}
 .t-card{
   border-radius:var(--r-xl);padding:32px 28px;
   background:var(--c-bg-2);border:0.5px solid var(--c-rule-lt);
@@ -708,31 +752,6 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
 .f-legal a{font-size:12px;color:var(--c-muted);transition:color .15s;}
 .f-legal a:hover{color:var(--c-ink);}
 
-/* ══════════════════════════════════════════════════════
-   SCROLL PROGRESS BAR
-══════════════════════════════════════════════════════ */
-#progress-bar{
-  position:fixed;top:52px;left:0;right:0;z-index:199;
-  height:2px;background:transparent;
-}
-#progress-bar-fill{
-  height:100%;width:0%;
-  background:linear-gradient(90deg,var(--c-orange),rgba(255,107,26,.5));
-  transition:width .1s linear;
-  border-radius:0 2px 2px 0;
-}
-
-/* ══════════════════════════════════════════════════════
-   CURSOR GLOW (desktop)
-══════════════════════════════════════════════════════ */
-#cursor-glow{
-  position:fixed;pointer-events:none;z-index:9999;
-  width:400px;height:400px;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,107,26,.04) 0%,transparent 65%);
-  transform:translate(-50%,-50%);
-  transition:opacity .3s;
-}
-
 /* AI Content cards — desktop grid, mobile snap-carousel */
 .ai-cards-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px;}
 .ai-card{border-radius:var(--r-xl);overflow:hidden;border:0.5px solid var(--c-rule);background:var(--c-bg-2);}
@@ -755,17 +774,15 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
   .process-rail{grid-template-columns:1fr;gap:24px;}.process-rail::before{display:none;}
   .clients-grid{grid-template-columns:repeat(3,1fr);}
   .logo-tile{flex:0 0 130px;width:130px;height:72px;}
-  .test-marquee-inner .t-card{flex:0 0 320px;max-width:320px;}
   .footer-inner{grid-template-columns:1fr 1fr;}
-  .nav-links,.#cursor-glow{display:none;}
+  .nav-links{display:none;}
   .svc-card{flex:0 0 300px;}
 }
 @media(max-width:600px){
-  html,body{overflow-x:hidden;max-width:100%;}
+  html,body{max-width:100%;}
   .hero-content{width:100%;max-width:100%;}
   .hero-headline{font-size:clamp(30px,9vw,44px);letter-spacing:-1px;line-height:1.15;}
   .hero-sub{font-size:12px;line-height:1.55;max-width:100%;letter-spacing:-.2px;text-wrap:balance;padding:0 2px;}
-  .hero-sub .mobile-hide{display:none;}
   #hero{padding-left:14px;padding-right:14px;}
   .hero-stats{margin-top:40px;width:100%;}
   .hero-stats-bar{display:flex;flex-direction:row;border-radius:var(--r-xl);width:100%;box-sizing:border-box;}
@@ -776,7 +793,6 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
   .results-grid{grid-template-columns:1fr;}
   .clients-grid{grid-template-columns:repeat(2,1fr);}
   .logo-tile{flex:0 0 110px;width:110px;height:64px;padding:10px 14px;}
-  .test-marquee-inner .t-card{flex:0 0 280px;max-width:280px;padding:24px 22px;}
   .footer-inner{grid-template-columns:1fr;}
   .svc-card{flex:0 0 280px;min-height:320px;}
   .cta-contacts{gap:24px;}
@@ -790,7 +806,15 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
   [data-anim="fade-right"]{transform:translateY(28px);}
 }
 @media(prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important;}
+  *,*::before,*::after{transition:none!important;animation:none!important;}
+  /* loops stand still: show every item once instead */
+  .ticker-group[aria-hidden],.logo-tile[aria-hidden]{display:none;}
+  .ticker-track,.ticker-group{width:auto;flex:1 1 auto;flex-wrap:wrap;justify-content:center;row-gap:10px;}
+  .ticker-mask{-webkit-mask-image:none;mask-image:none;}
+  .marquee-inner{width:auto;flex-wrap:wrap;justify-content:center;row-gap:12px;}
+  .ticker-item{border-right:none;padding:0 16px;}
+  .logo-tile{margin:0 6px;}
+  .marquee-track .logo-tile{flex-shrink:1;min-width:92px;flex-basis:clamp(92px,12vw,160px);}
   [data-anim]{opacity:1;transform:none;filter:none;}
 }
 
@@ -889,31 +913,6 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
 @media(max-width:960px){.site-footer .footer-inner{grid-template-columns:1fr 1fr;}.site-footer .f-map-container{height:140px;}}
 @media(max-width:600px){.site-footer .footer-inner{grid-template-columns:1fr;gap:32px;}.site-footer .f-map-container{height:140px;}}
 
-/* ══════════════════════════════════════════════════════
-   FLOATING DOCK
-══════════════════════════════════════════════════════ */
-.floating-dock{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;background:rgba(255,240,220,0.9);backdrop-filter:saturate(200%) blur(20px);-webkit-backdrop-filter:saturate(200%) blur(20px);border:0.5px solid rgba(255,107,26,0.2);border-radius:100px;box-shadow:0 8px 32px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.04);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;font-weight:500;color:#1D1D1F;max-width:calc(100vw - 20px);white-space:nowrap}
-.floating-dock .fd-brand{display:inline-flex;align-items:center;gap:6px;font-weight:700;background:#FFFFFF;border:0.5px solid rgba(255,107,26,0.25);padding:6px 12px 6px 8px;border-radius:100px;color:#1D1D1F;box-shadow:0 1px 3px rgba(0,0,0,0.04);}
-.floating-dock .fd-brand img{width:16px;height:16px;object-fit:contain;display:block;}
-.floating-dock .fd-dot{color:#86868B;padding:0 2px}
-.floating-dock .fd-desc{color:#6E6E73}
-.floating-dock .fd-cta{display:inline-flex;align-items:center;gap:6px;background:#FF6B1A;color:#fff;padding:7px 14px;border-radius:100px;font-size:13px;font-weight:600;text-decoration:none;transition:background .2s,transform .15s;border:0.5px solid transparent}
-.floating-dock .fd-cta:hover{background:#D95A10;transform:translateY(-1px)}
-.floating-dock .fd-wa{display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;padding:7px 14px;border-radius:100px;font-size:13px;font-weight:600;text-decoration:none !important;border:0.5px solid transparent;transition:background .2s,transform .15s;}
-.floating-dock .fd-wa:hover{background:#1DAA51;transform:translateY(-1px)}
-.floating-dock .fd-cta svg,.floating-dock .fd-wa svg{width:14px;height:14px;display:block;}
-.floating-dock .fd-close{border:none;background:transparent;color:#86868B;font-size:20px;cursor:pointer;padding:0 6px;line-height:1}
-.floating-dock .fd-close:hover{color:#1D1D1F}
-@media (max-width:600px){
-  .floating-dock .fd-desc,.floating-dock .fd-dot{display:none}
-  .floating-dock{padding:4px;font-size:12px;gap:5px;max-width:calc(100vw - 16px)}
-  .floating-dock .fd-brand{padding:5px 8px 5px 6px;font-size:12px;gap:5px}
-  .floating-dock .fd-brand span.fd-brand-text{display:none}
-  .floating-dock .fd-cta,.floating-dock .fd-wa{padding:6px 10px;font-size:12px}
-  .floating-dock .fd-cta span,.floating-dock .fd-wa span{display:none}
-  .floating-dock .fd-close{padding:0 4px}
-}
-
 /* Service stacking animation container */
 .svc-stack{position:relative;}
 .svc-stack .svc-card{transition:transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow .3s;}
@@ -923,6 +922,7 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
   100%{transform:translateY(0) scale(1);opacity:1;}
 }
 </style>
+<noscript><style>[data-anim]{opacity:1!important;transform:none!important;filter:none!important;}</style></noscript>
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/favicon.png">
@@ -965,13 +965,9 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
   ]
 }
 </script>
+<link rel="stylesheet" href="/swytch-ui.css">
+<script src="/swytch-ui.js" defer></script>
 <body>
-
-<!-- CURSOR GLOW -->
-<div id="cursor-glow"></div>
-
-<!-- SCROLL PROGRESS -->
-<div id="progress-bar"><div id="progress-bar-fill"></div></div>
 
 <!-- ════════════════════════════════════════════
      NAV
@@ -1004,24 +1000,21 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
   <div class="hero-ring"></div>
   <div class="hero-ring"></div>
   <div class="hero-content">
-    <div class="hero-badge" data-anim="fade-up">
-      <div class="badge-pulse"></div>
-      <span class="badge-text">Mumbai's Creative Mar-Tech Studio</span>
-    </div>
-    <h1 class="hero-headline" data-anim="fade-up" data-delay="1">
-      Marketing &amp; <span class="accent">Tech Agency</span>
+    <h1 class="hero-headline">
+      <span class="hw"><span>Marketing</span></span> <span class="hw"><span>&amp;</span></span>
+      <span class="accent"><span class="hw"><span>Tech</span></span> <span class="hw-end"><span class="hw"><span>Agency</span></span><span class="hero-dot" aria-hidden="true"></span></span></span>
       <span class="visually-hidden"> Mumbai | Swytch Studio</span>
     </h1>
-    <p class="hero-sub" data-anim="fade-up" data-delay="2">
-      Swytch Studio is a Mumbai-based creative, AI and Shopify agency helping fashion, retail and D2C brands grow<span class="mobile-hide"> through branding, content and marketing</span>.
+    <p class="hero-sub">
+      We're a Mumbai marketing and technology company. Brand, content, ads, websites, apps and automation from one team, for growing brands across India.
     </p>
 
-    <div class="hero-stats" data-anim="fade-up" data-delay="4">
+    <div class="hero-stats">
       <div class="hero-stats-bar">
-        <div class="hstat"><div class="hstat-num">30<em>+</em></div><div class="hstat-lbl">Active clients</div></div>
-        <div class="hstat"><div class="hstat-num">100<em>M+</em></div><div class="hstat-lbl">Views</div></div>
-        <div class="hstat"><div class="hstat-num">10<em>K+</em></div><div class="hstat-lbl">AI visuals created</div></div>
-        <div class="hstat"><div class="hstat-num">5.8<em>×</em></div><div class="hstat-lbl">Avg ROAS</div></div>
+        <div class="hstat"><div class="hstat-num" data-su-count>30<em>+</em></div><div class="hstat-lbl">Active clients</div></div>
+        <div class="hstat"><div class="hstat-num" data-su-count>100<em>M+</em></div><div class="hstat-lbl">Views</div></div>
+        <div class="hstat"><div class="hstat-num" data-su-count>3<em>L+</em></div><div class="hstat-lbl">SKUs digitised</div></div>
+        <div class="hstat"><div class="hstat-num" data-su-count>5.8<em>×</em></div><div class="hstat-lbl">Avg ROAS</div></div>
       </div>
     </div>
   </div>
@@ -1032,62 +1025,87 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
      TICKER
 ════════════════════════════════════════════ -->
 <div id="ticker">
-  <div class="ticker-track">
-    <span class="ticker-item">Meta Business Partner</span>
-    <span class="ticker-item">Shopify Partner</span>
-    <span class="ticker-item">Adobe Solution Partner</span>
-    <span class="ticker-item">Google AI Partner</span>
-    <span class="ticker-item">WooCommerce Platinum</span>
-    <span class="ticker-item">GeM Certified</span>
-    <span class="ticker-item">BNI Mumbai</span>
-    <span class="ticker-item">DMCC Partner</span>
+  <p class="ticker-label">Certified and recognised</p>
+  <div class="ticker-mask"><div class="ticker-track">
+    <div class="ticker-group">
+      <span class="ticker-item">Meta Business Partner</span>
+      <span class="ticker-item">Google AI Partner</span>
+      <span class="ticker-item">Adobe Solution Partner</span>
+      <span class="ticker-item">GeM Certified</span>
+      <span class="ticker-item">Shopify Partner</span>
+      <span class="ticker-item">WooCommerce Platinum</span>
+      <span class="ticker-item">DMCC Partner</span>
+      <span class="ticker-item">BNI Mumbai</span>
+    </div>
     <!-- duplicate for infinite loop -->
-    <span class="ticker-item">Meta Business Partner</span>
-    <span class="ticker-item">Shopify Partner</span>
-    <span class="ticker-item">Adobe Solution Partner</span>
-    <span class="ticker-item">Google AI Partner</span>
-    <span class="ticker-item">WooCommerce Platinum</span>
-    <span class="ticker-item">GeM Certified</span>
-    <span class="ticker-item">BNI Mumbai</span>
-    <span class="ticker-item">DMCC Partner</span>
-  </div>
+    <div class="ticker-group" aria-hidden="true">
+      <span class="ticker-item">Meta Business Partner</span>
+      <span class="ticker-item">Google AI Partner</span>
+      <span class="ticker-item">Adobe Solution Partner</span>
+      <span class="ticker-item">GeM Certified</span>
+      <span class="ticker-item">Shopify Partner</span>
+      <span class="ticker-item">WooCommerce Platinum</span>
+      <span class="ticker-item">DMCC Partner</span>
+      <span class="ticker-item">BNI Mumbai</span>
+    </div>
+  </div></div>
 </div>
 
 <!-- ════════════════════════════════════════════
      POSITIONING
 ════════════════════════════════════════════ -->
 <section id="positioning" class="section">
-  <div class="container">
+  <div class="pos-run"><div class="container pos-stage">
+    <div class="pos-intro">
     <p class="eyebrow" data-anim="fade-up">What we do</p>
-    <h2 class="pos-headline" data-anim="fade-up" data-delay="1">One studio. <span class="accent">The full job.</span></h2>
+    <h2 class="pos-headline" data-su-lines>One studio. <span class="accent">The <span class="su-key">full</span> job.</span></h2>
     <p class="pos-body" data-anim="fade-up" data-delay="2">Most brands juggle 4 agencies and get 0 accountability. Swytch combines strategy, content, performance, and technology into one compounding system.</p>
+      <div class="pos-rail" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
     <hr class="rule">
     <div class="pos-cards">
       <div class="pos-card" data-anim="scale-up" data-delay="1">
         <div class="pos-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></div>
-        <div class="pos-name">Creative Strategy</div>
-        <div class="pos-desc">Brand voice, visual identity, and campaign direction built for differentiation, not imitation.</div>
+        <h3 class="pos-name">Brand and Creative</h3>
+        <div class="pos-desc">Identity, voice and campaign ideas built to make you remembered.</div>
       </div>
       <div class="pos-card" data-anim="scale-up" data-delay="2">
         <div class="pos-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="14 7 21 7 21 14"/></svg></div>
-        <div class="pos-name">Content & Performance</div>
-        <div class="pos-desc">Reels, carousels, ads, and campaigns — tracked, optimised, compounding toward real outcomes.</div>
+        <h3 class="pos-name">Growth and Content</h3>
+        <div class="pos-desc">Content, influencer, social and paid media, tracked to revenue.</div>
       </div>
       <div class="pos-card" data-anim="scale-up" data-delay="3">
         <div class="pos-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></div>
-        <div class="pos-name">Marketing Technology</div>
-        <div class="pos-desc">MarTech stack, CRM, dashboards, automation — tools that finally talk to each other.</div>
+        <h3 class="pos-name">Technology and Automation</h3>
+        <div class="pos-desc">Websites, apps, CRM, dashboards and automation that run on their own.</div>
       </div>
     </div>
-  </div>
+  </div></div>
 </section>
+<script>
+/* Pillars: on desktop the intro stays pinned and the panel swaps with scroll. Without this script they are plain cards */
+(function(){
+  var sec=document.getElementById('positioning'),run=sec.querySelector('.pos-run'),stage=run.firstElementChild,cards=sec.querySelectorAll('.pos-card'),rail=sec.querySelectorAll('.pos-rail i');
+  var mq=matchMedia('(min-width:961px) and (min-height:600px) and (prefers-reduced-motion:no-preference)'),queued=false;
+  function update(){
+    queued=false;
+    if(!mq.matches)return;
+    var top=parseFloat(getComputedStyle(stage).top)||0,p=(top-run.getBoundingClientRect().top)/(run.offsetHeight-stage.offsetHeight);
+    var at=Math.max(0,Math.min(cards.length-1,Math.floor(p*cards.length)));
+    cards.forEach(function(c,i){c.classList.toggle('is-past',i<at);c.classList.toggle('is-next',i>at);rail[i].classList.toggle('on',i<=at);});
+  }
+  function queue(){if(!queued){queued=true;requestAnimationFrame(update);}}
+  function mode(){sec.classList.toggle('pin',mq.matches);update();}
+  mq.addEventListener('change',mode);addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);mode();
+})();
+</script>
 
 <!-- ════════════════════════════════════════════
      SERVICES — Horizontal scroll snap
 ════════════════════════════════════════════ -->
 <section id="services">
   <div class="services-header">
-    <h2 class="svc-headline" data-anim="fade-up">Eight services; <span class="accent">zero handoffs.</span></h2>
+    <h2 class="svc-headline" data-su-lines>Eight services; <span class="accent"><span class="su-key">zero</span> handoffs.</span></h2>
     <a href="swytch-contact-typeform" class="btn btn-text" data-anim="fade-up" data-delay="1">
       Talk to us
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7.5 3l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1096,48 +1114,48 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
   <div class="services-scroll-wrap">
     <div class="services-scroll svc-stack" id="svcScroll">
 
-      <a href="services#content-creation" class="svc-card" data-svc="0" style="text-decoration:none;color:inherit;">
+      <a href="services#creative-strategy" class="svc-card" data-svc="0" style="text-decoration:none;color:inherit;">
         <div class="svc-num">01</div>
+        <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg></div>
+        <div class="svc-name">Creative Strategy</div>
+        <div class="svc-desc">Brand voice, visual identity, and campaign concepting — built for brands that want to be remembered, not just scrolled past.</div>
+        <div class="svc-tags"><span class="svc-tag">Brand identity</span><span class="svc-tag">Campaigns</span><span class="svc-tag">Direction</span></div>
+        <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </a>
+
+      <a href="services#content-creation" class="svc-card" data-svc="1" style="text-decoration:none;color:inherit;">
+        <div class="svc-num">02</div>
         <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="18" height="13" rx="2"/><path d="M8 19h6M11 16v3"/></svg></div>
-        <div class="svc-name">Content Creation & Management</div>
+        <div class="svc-name">Content Creation and Management</div>
         <div class="svc-desc">From calendars and briefs to full execution — reels, carousels, static posts, and long-form video, planned and published on time.</div>
         <div class="svc-tags"><span class="svc-tag">Reels</span><span class="svc-tag">Carousels</span><span class="svc-tag">Scripting</span><span class="svc-tag">Scheduling</span></div>
         <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </a>
 
-      <a href="services#performance-marketing" class="svc-card" data-svc="1" style="text-decoration:none;color:inherit;">
-        <div class="svc-num">02</div>
-        <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,15 7,8 12,12 16,6 20,10"/><path d="M16 6h4v4"/></svg></div>
-        <div class="svc-name">Performance Marketing</div>
-        <div class="svc-desc">Meta, Google, YouTube — ads that pay for themselves. Every rupee tracked, every campaign optimised to revenue.</div>
-        <div class="svc-tags"><span class="svc-tag">Meta Ads</span><span class="svc-tag">Google Ads</span><span class="svc-tag">ROAS</span><span class="svc-tag">Attribution</span></div>
-        <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </a>
-
-      <a href="services#website-dev" class="svc-card" data-svc="2" style="text-decoration:none;color:inherit;">
+      <a href="services#influencer-marketing" class="svc-card" data-svc="2" style="text-decoration:none;color:inherit;">
         <div class="svc-num">03</div>
-        <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="18" height="14" rx="2"/><path d="M2 7h18M6 3v4M16 3v4"/></svg></div>
-        <div class="svc-name">Website Design & Development</div>
-        <div class="svc-desc">Not pretty websites — websites that convert. CRO-first, mobile-native, engineered to make visitors stay. Shopify, WordPress, or custom stack.</div>
-        <div class="svc-tags"><span class="svc-tag">Shopify</span><span class="svc-tag">WordPress</span><span class="svc-tag">CRO</span><span class="svc-tag">Mobile-first</span></div>
-        <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </a>
-
-      <a href="services#ai-solutions" class="svc-card" data-svc="3" style="text-decoration:none;color:inherit;">
-        <div class="svc-num">04</div>
-        <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-        <div class="svc-name">AI Solutions</div>
-        <div class="svc-desc">AI-generated content, automation, and smart workflows built around your brand. 10× output at the same cost — AI as infrastructure, not a gimmick.</div>
-        <div class="svc-tags"><span class="svc-tag">AI Shoots</span><span class="svc-tag">CGI Ads</span><span class="svc-tag">Automation</span><span class="svc-tag">Workflows</span></div>
-        <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </a>
-
-      <a href="services#influencer-marketing" class="svc-card" data-svc="4" style="text-decoration:none;color:inherit;">
-        <div class="svc-num">05</div>
         <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="7" r="4"/><path d="M2 19c0-4 4-7 9-7s9 3 9 7"/></svg></div>
         <div class="svc-name">Influencer Marketing</div>
         <div class="svc-desc">Creator matching, briefs, UTM tracking, and post-campaign reporting. Not gifting — performance. The right creator, the right audience, every time.</div>
         <div class="svc-tags"><span class="svc-tag">Creator sourcing</span><span class="svc-tag">UGC</span><span class="svc-tag">ROI tracking</span></div>
+        <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </a>
+
+      <a href="services#performance-marketing" class="svc-card" data-svc="3" style="text-decoration:none;color:inherit;">
+        <div class="svc-num">04</div>
+        <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="2,15 7,8 12,12 16,6 20,10"/><path d="M16 6h4v4"/></svg></div>
+        <div class="svc-name">Performance Marketing</div>
+        <div class="svc-desc">Meta, Google and YouTube. Every rupee tracked, every campaign optimised to revenue.</div>
+        <div class="svc-tags"><span class="svc-tag">Meta Ads</span><span class="svc-tag">Google Ads</span><span class="svc-tag">ROAS</span><span class="svc-tag">Attribution</span></div>
+        <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </a>
+
+      <a href="services#website-dev" class="svc-card" data-svc="4" style="text-decoration:none;color:inherit;">
+        <div class="svc-num">05</div>
+        <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="18" height="14" rx="2"/><path d="M2 7h18M6 3v4M16 3v4"/></svg></div>
+        <div class="svc-name">Website Design and Development</div>
+        <div class="svc-desc">Not pretty websites — websites that convert. CRO-first, mobile-native, engineered to make visitors stay. Shopify, WordPress or custom builds.</div>
+        <div class="svc-tags"><span class="svc-tag">Shopify</span><span class="svc-tag">WordPress</span><span class="svc-tag">CRO</span><span class="svc-tag">Mobile-first</span></div>
         <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </a>
 
@@ -1150,21 +1168,21 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
         <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </a>
 
-      <a href="services#creative-strategy" class="svc-card" data-svc="6" style="text-decoration:none;color:inherit;">
+      <a href="services#custom-tech" class="svc-card" data-svc="6" style="text-decoration:none;color:inherit;">
         <div class="svc-num">07</div>
-        <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2 6h6l-5 4 2 6-5-4-5 4 2-6-5-4h6z"/></svg></div>
-        <div class="svc-name">Creative Strategy</div>
-        <div class="svc-desc">Brand voice, visual identity, and campaign concepting — built for brands that want to be remembered, not just scrolled past.</div>
-        <div class="svc-tags"><span class="svc-tag">Brand identity</span><span class="svc-tag">Campaigns</span><span class="svc-tag">Direction</span></div>
-        <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      </a>
-
-      <a href="services#custom-tech" class="svc-card" data-svc="7" style="text-decoration:none;color:inherit;">
-        <div class="svc-num">08</div>
         <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="12" height="18" rx="2"/><circle cx="11" cy="16" r="1" fill="currentColor"/></svg></div>
         <div class="svc-name">Custom Tech Services</div>
         <div class="svc-desc">Apps, integrations, and bespoke tools built to your exact business logic. iOS, Android, or web — engineered for your workflow, not a template.</div>
         <div class="svc-tags"><span class="svc-tag">Mobile apps</span><span class="svc-tag">Integrations</span><span class="svc-tag">Custom builds</span></div>
+        <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </a>
+
+      <a href="services#ai-solutions" class="svc-card" data-svc="7" style="text-decoration:none;color:inherit;">
+        <div class="svc-num">08</div>
+        <div class="svc-icon-wrap"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div class="svc-name">AI Solutions</div>
+        <div class="svc-desc">AI across everything we do. Faster content, smarter workflows and automation, directed by people.</div>
+        <div class="svc-tags"><span class="svc-tag">AI Shoots</span><span class="svc-tag">CGI Ads</span><span class="svc-tag">Automation</span><span class="svc-tag">Workflows</span></div>
         <div class="svc-arrow">Explore service <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </a>
 
@@ -1177,7 +1195,7 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
     <button class="scroll-btn" id="svcNext" aria-label="Next service">
       <svg viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-    <div class="scroll-dots" id="svcDots">
+    <div class="scroll-dots" id="svcDots" aria-hidden="true">
       <div class="scroll-dot active"></div>
       <div class="scroll-dot"></div>
       <div class="scroll-dot"></div>
@@ -1198,43 +1216,43 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
     <div class="results-hl-row">
       <div>
         <p class="eyebrow" data-anim="fade-up">Work & outcomes</p>
-        <h2 class="results-hl" data-anim="fade-up" data-delay="1">Results that speak.</h2>
+        <h2 class="results-hl" data-su-lines>Results that <span class="su-key">speak</span>.</h2>
       </div>
       <a href="portfolio" class="btn btn-text" data-anim="fade-up" data-delay="2">See all work <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7.5 3l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="results-grid">
-      <a href="case-study-national-handloom" class="r-card" data-anim="fade-up" data-delay="1" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
-        <div class="r-metric">3L<span style="font-size:24px">+</span></div>
+      <a href="case-study-national-handloom" class="r-card" data-su-view data-su-quick data-anim="fade-up" data-delay="1" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+        <div class="r-metric" data-su-count>3L<span style="font-size:24px">+</span></div>
         <div class="r-scope">SKUs Audited</div>
         <div class="r-brand">National Handloom Corporation</div>
         <div class="r-outcome">Digitising India's one of the largest retail chains: Audited and optimized over 300,000 SKUs, creating a structured warehouse foundation for scalable commerce.</div>
       </a>
-      <a href="case-study-kewal-kiran-clothing" class="r-card" data-anim="fade-up" data-delay="2" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
-        <div class="r-metric">75<span style="font-size:24px">+</span></div>
+      <a href="case-study-kewal-kiran-clothing" class="r-card" data-su-view data-su-quick data-anim="fade-up" data-delay="2" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+        <div class="r-metric" data-su-count>75<span style="font-size:24px">+</span></div>
         <div class="r-scope">Stores expansion</div>
         <div class="r-brand">Kewal Kiran Clothing Limited</div>
         <div class="r-outcome">Scaling Retail Presence Across India: Supported marketing strategy across 75+ stores with creative, digital, and omnichannel brand experiences nationwide.</div>
       </a>
-      <a href="portfolio" class="r-card" data-anim="fade-up" data-delay="3" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
-        <div class="r-metric">200k<span style="font-size:24px">+</span></div>
+      <a href="portfolio" class="r-card" data-su-view data-su-quick data-anim="fade-up" data-delay="3" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+        <div class="r-metric" data-su-count>200k<span style="font-size:24px">+</span></div>
         <div class="r-scope">Organic downloads</div>
         <div class="r-brand">Metubez</div>
         <div class="r-outcome">Building India's Next Creator Platform: Achieved over 200,000 organic app downloads through content, branding, product marketing, and community growth.</div>
       </a>
-      <a href="case-study-hoabl-varanasi" class="r-card" data-anim="fade-up" data-delay="4" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+      <a href="case-study-hoabl-varanasi" class="r-card" data-su-view data-su-quick data-anim="fade-up" data-delay="4" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
         <div class="r-metric">1st</div>
         <div class="r-scope">TVC AI film</div>
         <div class="r-brand">The House of Abhinandan Lodha (HoABL)</div>
         <div class="r-outcome">India's First AI Television Commercial: Conceptualized and delivered an AI-powered television commercial, redefining premium real estate brand storytelling nationwide.</div>
       </a>
-      <a href="case-study-grado-donear" class="r-card" data-anim="fade-up" data-delay="5" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+      <a href="case-study-grado-donear" class="r-card" data-su-view data-su-quick data-anim="fade-up" data-delay="5" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
         <div class="r-metric">1st</div>
         <div class="r-scope">AI catalogue design &amp; launch</div>
         <div class="r-brand">GRADO by GBTL (Donear group)</div>
         <div class="r-outcome">Reimagining Fashion Through Artificial Intelligence: Designed and launched our first AI-powered fashion catalogue.</div>
       </a>
-      <a href="case-study-the-curated-collective" class="r-card" data-anim="fade-up" data-delay="6" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
-        <div class="r-metric">₹600k<span style="font-size:24px">+</span></div>
+      <a href="case-study-the-curated-collective" class="r-card" data-su-view data-su-quick data-anim="fade-up" data-delay="6" style="text-decoration:none;color:inherit;display:block;cursor:pointer;">
+        <div class="r-metric" data-su-count>₹600k<span style="font-size:24px">+</span></div>
         <div class="r-scope">Gross sales</div>
         <div class="r-brand">The Curated Collective</div>
         <div class="r-outcome">Scaling Revenue Through Creative Commerce: Generated over ₹600K in gross sales using performance creatives, content, and conversion-focused digital experiences.</div>
@@ -1249,7 +1267,7 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
 <section id="clients" class="section">
   <div class="container">
     <p class="eyebrow" data-anim="fade-up">Trusted by</p>
-    <h2 class="clients-hl" data-anim="fade-up" data-delay="1">Brands that chose to grow.</h2>
+    <h2 class="clients-hl" data-su-lines>Brands that chose to <span class="su-key">grow</span>.</h2>
     <p class="clients-sub" data-anim="fade-up" data-delay="2">D2C, fashion, finance, tech — across industries and ambitions.</p>
     <!-- Row 1: scrolls right → left -->
     <div class="marquee-wrap" data-anim="fade-up" data-delay="3" id="logo-marquee">
@@ -1276,26 +1294,26 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
           <div class="logo-tile"><img src="Swytch%20Client%20logo/felisha-logo.webp" alt="Felisha Cosmetics" loading="eager" decoding="async"></div>
           <div class="logo-tile dark"><img src="Swytch%20Client%20logo/tyi.png" alt="The Yoga Institute" loading="eager" decoding="async"></div>
           <!-- duplicate for seamless loop -->
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/metubez-logo.png" alt="MeTubez" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/WedGo_Deep%20Maroon.png" alt="WedGo" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/Mavera.png" alt="Mavera Impex" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/DCOT.png" alt="D'cot by Donear" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/MahindraFinance.jpg" alt="Mahindra Finance" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/KKCL.jpg" alt="Kewal Kiran" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/hoabl-crop.jpg" alt="House of Abhinandan Lodha" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/GRADO.jpg" alt="Grado" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/DONEAR.jpg" alt="Donear" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/Killer.jpg" alt="Killer Jeans" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/integriti.jpg" alt="Integriti" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/fashback-crop.png" alt="Fashback" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/calvium-crop.png" alt="Calvium" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/furnicom-crop.jpg" alt="Furnicom" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/GOYO.jpg" alt="GOYO" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/adore.jpg" alt="Adore" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/VentureX.png" alt="VentureX" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/Bron_Studios_II.svg" alt="Bron Studios" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/felisha-logo.webp" alt="Felisha Cosmetics" loading="eager" decoding="async"></div>
-          <div class="logo-tile dark"><img src="Swytch%20Client%20logo/tyi.png" alt="The Yoga Institute" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/metubez-logo.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/WedGo_Deep%20Maroon.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/Mavera.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/DCOT.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/MahindraFinance.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/KKCL.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/hoabl-crop.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/GRADO.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/DONEAR.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/Killer.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/integriti.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/fashback-crop.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/calvium-crop.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/furnicom-crop.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/GOYO.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/adore.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/VentureX.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/Bron_Studios_II.svg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/felisha-logo.webp" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile dark" aria-hidden="true"><img src="Swytch%20Client%20logo/tyi.png" alt="" loading="eager" decoding="async"></div>
         </div>
       </div>
       <!-- Row 2: scrolls left → right -->
@@ -1316,24 +1334,24 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
           <div class="logo-tile"><img src="Swytch%20Client%20logo/VentureX%20icon.png" alt="VentureX icon" loading="eager" decoding="async"></div>
           <div class="logo-tile"><img src="Swytch%20Client%20logo/almost%20always.png" alt="Almost Always" loading="eager" decoding="async"></div>
           <div class="logo-tile"><img src="Swytch%20Client%20logo/gyg.png" alt="GYG" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/logo.png" alt="Logo" loading="eager" decoding="async"></div>
+          <div class="logo-tile"><img src="Swytch%20Client%20logo/logo.png" alt="Kewal Kiran Clothing Limited" loading="eager" decoding="async"></div>
           <!-- duplicate for seamless loop -->
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/coinstore-logo.png" alt="Coinstore" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/DIG.jpg" alt="DIG" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/Fortune.png" alt="Fortune Games" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/apex.png" alt="Apex Diamonds" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/KRL%20TEXT%20STYLE-02.png" alt="KRL" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/Apurvi.png" alt="Apurvi" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/Easies.png" alt="Easies" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/JR%20KILLER.png" alt="JR Killer" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/Lawman%20%20New%20Logo-01%20%281%29.png" alt="Lawman" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/NHC.png" alt="NHC" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/RK.png" alt="RK" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/TCC.png" alt="The Curated Collective" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/VentureX%20icon.png" alt="VentureX icon" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/almost%20always.png" alt="Almost Always" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/gyg.png" alt="GYG" loading="eager" decoding="async"></div>
-          <div class="logo-tile"><img src="Swytch%20Client%20logo/logo.png" alt="Logo" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/coinstore-logo.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/DIG.jpg" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/Fortune.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/apex.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/KRL%20TEXT%20STYLE-02.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/Apurvi.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/Easies.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/JR%20KILLER.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/Lawman%20%20New%20Logo-01%20%281%29.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/NHC.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/RK.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/TCC.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/VentureX%20icon.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/almost%20always.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/gyg.png" alt="" loading="eager" decoding="async"></div>
+          <div class="logo-tile" aria-hidden="true"><img src="Swytch%20Client%20logo/logo.png" alt="" loading="eager" decoding="async"></div>
         </div>
       </div>
     </div>
@@ -1357,10 +1375,10 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
 <section id="why" class="section">
   <div class="container">
     <div class="why-grid">
-      <div data-anim="fade-right">
-        <p class="why-eyebrow">Why Swytch</p>
-        <h2 class="why-hl">More than an agency. A growth partner.</h2>
-        <p class="why-body">Most agencies over-promise and under-report. We built Swytch because founders deserve a partner that thinks like a business, not a vendor.</p>
+      <div>
+        <p class="why-eyebrow" data-anim="fade-up">Why Swytch</p>
+        <h2 class="why-hl" data-su-lines>More than an agency. A growth <span class="su-key">partner</span>.</h2>
+        <p class="why-body" data-anim="fade-up" data-delay="2">Most agencies over-promise and under-report. We built Swytch because founders deserve a partner that thinks like a business, not a vendor.</p>
         <div class="why-checks">
           <div class="wc-item" data-anim="fade-up" data-delay="1"><div class="wc-mark">✓</div><div class="wc-text"><strong>Revenue-tracked campaigns</strong> — every rupee attributed, every outcome reported honestly.</div></div>
           <div class="wc-item" data-anim="fade-up" data-delay="2"><div class="wc-mark">✓</div><div class="wc-text"><strong>Full account access, always</strong> — your accounts, your data, visible in real time.</div></div>
@@ -1394,11 +1412,16 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
     <div class="test-hl-row">
       <div>
         <p class="eyebrow" data-anim="fade-up">Client stories</p>
-        <h2 class="test-hl" data-anim="fade-up" data-delay="1">What our clients say.</h2>
+        <h2 class="test-hl" data-su-lines>What our <span class="su-key">clients</span> say.</h2>
+      </div>
+      <div class="ts-nav" id="testNav" hidden>
+        <button class="scroll-btn ts-play" type="button" aria-label="Pause testimonials"><svg class="i-pause" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4v8M10 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="i-play" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5.5 3.5l6.5 4.5-6.5 4.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="scroll-btn ts-prev" type="button" aria-label="Previous testimonial"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="scroll-btn ts-next" type="button" aria-label="Next testimonial"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
-    <div class="test-marquee-wrap" data-anim="fade-up" data-delay="2">
-      <div class="test-marquee-inner">
+    <div class="ts" id="testSlider" data-anim="fade-up" data-delay="2">
+      <div class="ts-track" tabindex="0" role="group" aria-label="Client testimonials">
         <div class="t-card">
           <p class="t-quote">"More than a service partner, Swytch became part of our core team. Their strategic guidance and execution helped shape MeTubez's growth from the ground up."</p>
           <div class="t-author">
@@ -1483,92 +1506,8 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
             <div><div class="t-name">Monil Chadwa</div><div class="t-role">Mavera Impex</div></div>
           </div>
         </div>
-        <!-- duplicate for seamless loop -->
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"More than a service partner, Swytch became part of our core team. Their strategic guidance and execution helped shape MeTubez's growth from the ground up."</p>
-          <div class="t-author">
-            <div class="t-avatar"><img src="Swytch%20Client%20logo/Client%20review%20Profile%20images/Viren%20Gathani.jpeg" alt="" loading="lazy"></div>
-            <div><div class="t-name">Viren Gathani</div><div class="t-role">Founder, Twenties Entertainment Pvt. Ltd.</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"Swytch has consistently delivered reliable technical support, timely website enhancements, and seamless maintenance. They've been a trusted partner in ensuring our digital platform performs at its best."</p>
-          <div class="t-author">
-            <div class="t-avatar">SJ</div>
-            <div><div class="t-name">Sandeep Joshi</div><div class="t-role">IT Head, Kewal Kiran Clothing Limited</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"Swytch helped us bring our collection to market with remarkable speed. They delivered premium campaign assets that matched our brand standards while significantly reducing production timelines &amp; costs."</p>
-          <div class="t-author">
-            <div class="t-avatar"><img src="Swytch%20Client%20logo/Client%20review%20Profile%20images/Rahul%20Gaur%2C%20Donear.jpeg" alt="" loading="lazy"></div>
-            <div><div class="t-name">Rahul Gaur</div><div class="t-role">Brand Manager, GRADO (Donear Group)</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"Working with Swytch gave us access to a dependable blockchain engineering team that understood both technology and execution. Their contribution helped us deliver complex Web3 solutions with confidence."</p>
-          <div class="t-author">
-            <div class="t-avatar"><img src="Swytch%20Client%20logo/Client%20review%20Profile%20images/Haydn%20Snape%2C%20DIG.png" alt="" loading="lazy"></div>
-            <div><div class="t-name">Haydn Snape</div><div class="t-role">Co-Founder, Decentralised Investment Group</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"Swytch helped simplify complex warehouse and retail operations with a structured digitization approach. Their expertise made a measurable difference in how we manage inventory and store processes."</p>
-          <div class="t-author">
-            <div class="t-avatar"><img src="Swytch%20Client%20logo/Client%20review%20Profile%20images/Veer%20Bhadra%20Mehta.jpeg" alt="" loading="lazy"></div>
-            <div><div class="t-name">Veer Bhadra Mehta</div><div class="t-role">Promoter, National Handloom Corporation</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"From branding to digital execution, Swytch delivered thoughtful solutions that elevated our brand and helped us stand out in a competitive market."</p>
-          <div class="t-author">
-            <div class="t-avatar"><img src="Swytch%20Client%20logo/Client%20review%20Profile%20images/Riya%20Shah.png" alt="" loading="lazy"></div>
-            <div><div class="t-name">Riya K Shah</div><div class="t-role">Founder, Radiant and Keen Jewellery</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"The Swytch team understands fashion marketing exceptionally well. Their ability to combine creative storytelling with digital execution has helped us launch campaigns that resonate with our audience."</p>
-          <div class="t-author">
-            <div class="t-avatar"><img src="Swytch%20Client%20logo/Client%20review%20Profile%20images/Yash%20Jain.JPG" alt="" loading="lazy"></div>
-            <div><div class="t-name">Yash Jain</div><div class="t-role">Director, Lawman</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"From content creation to day-to-day social media management, Swytch brought creativity, consistency, and professionalism to every campaign. They became a dependable extension of our marketing team."</p>
-          <div class="t-author">
-            <div class="t-avatar"><img src="Swytch%20Client%20logo/Client%20review%20Profile%20images/Pravesh%20Kanther.jpeg" alt="" loading="lazy"></div>
-            <div><div class="t-name">Pravesh Kanther</div><div class="t-role">Director, Felisha Cosmetics Pvt. Ltd</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"Swytch has been a trusted partner in our digital journey. From Shopify and social media to performance marketing, their team consistently delivers creative solutions with speed, reliability, and a deep understanding of our brand."</p>
-          <div class="t-author">
-            <div class="t-avatar"><img src="Swytch%20Client%20logo/Client%20review%20Profile%20images/Ariana%20Shah.jpeg" alt="" loading="lazy"></div>
-            <div><div class="t-name">Ariana Shah</div><div class="t-role">Founder, The Curated Collective</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"Raj &amp; his team at Swytch Studio did a fantastic job executing our festive influencer campaigns within a very short timeframe. Managing campaigns across 200+ stores and multiple regions in just 15 days required strong coordination, planning and execution. Their ability to manage creators and deliver at scale made the entire process seamless."</p>
-          <div class="t-author">
-            <div class="t-avatar"><img src="Swytch%20Client%20logo/Client%20review%20Profile%20images/Sunil%20Sahu.png" alt="" loading="lazy"></div>
-            <div><div class="t-name">Sunil Sahu</div><div class="t-role">Brand Manager, D'cot by Donear</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"Swytch Studio understood the vision behind WedGo and translated it into an identity that feels modern, memorable, and relevant to the Indian wedding experience."</p>
-          <div class="t-author">
-            <div class="t-avatar"><img src="Swytch%20Client%20logo/Client%20review%20Profile%20images/Rishabh%20Kandhoi.png" alt="" loading="lazy"></div>
-            <div><div class="t-name">Rishabh Kandhoi</div><div class="t-role">Founder, WedGo</div></div>
-          </div>
-        </div>
-        <div class="t-card" aria-hidden="true">
-          <p class="t-quote">"Swytch Studio understood our business requirements and translated them into a professional website that represents Mavera Impex effectively."</p>
-          <div class="t-author">
-            <div class="t-avatar">MC</div>
-            <div><div class="t-name">Monil Chadwa</div><div class="t-role">Mavera Impex</div></div>
-          </div>
-        </div>
       </div>
+      <div class="ts-bar" aria-hidden="true" hidden><span></span></div>
     </div>
   </div>
 </section>
@@ -1581,7 +1520,7 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
     <div class="blog-hrow">
       <div>
         <p class="eyebrow" data-anim="fade-up">Insights</p>
-        <h2 class="blog-hl" data-anim="fade-up" data-delay="1">Thinking from the studio.</h2>
+        <h2 class="blog-hl" data-su-lines>Thinking from the <span class="su-key">studio</span>.</h2>
       </div>
       <a href="Blogs" class="btn btn-text" data-anim="fade-up" data-delay="2">All articles <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7.5 3l4.5 4-4.5 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
@@ -1625,7 +1564,7 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
 <section id="faq" class="section">
   <div class="container">
     <p class="eyebrow" data-anim="fade-up">FAQ</p>
-    <h2 class="faq-hl" data-anim="fade-up" data-delay="1">Questions, answered.</h2>
+    <h2 class="faq-hl" data-su-lines>Questions, <span class="su-key">answered</span>.</h2>
     <div class="faq-list" data-anim="fade-up" data-delay="2">
       <details class="faq-item">
         <summary>What does Swytch Studio do?</summary>
@@ -1670,18 +1609,18 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
 </script>
 <section id="cta" class="section">
   <div class="container">
-    <div class="cta-island" data-anim="scale-up">
-      <p class="cta-eyebrow">Ready when you are</p>
-      <h2 class="cta-hl">Ready to <span>grow?</span></h2>
-      <p class="cta-sub">Tell us about your brand. We'll show you exactly how we'd approach it.</p>
-      <div class="cta-actions">
-        <a href="swytch-contact-typeform" class="btn btn-orange">
+    <div class="cta-island">
+      <p class="cta-eyebrow" data-anim="fade-up">Ready when you are</p>
+      <h2 class="cta-hl" data-su-lines>Ready to <span><span class="su-key">grow</span>?</span></h2>
+      <p class="cta-sub" data-anim="fade-up" data-delay="2">Tell us about your brand. We'll show you exactly how we'd approach it.</p>
+      <div class="cta-actions" data-anim="fade-up" data-delay="3">
+        <a href="swytch-contact-typeform" class="btn btn-orange" data-su-magnetic>
           Start a project
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2.5 7.5h10M8.5 4l4 3.5-4 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a href="https://api.whatsapp.com/send/?phone=%2B919821817273" class="btn btn-outline" target="_blank" rel="noopener" style="text-decoration:none;">WhatsApp us</a>
       </div>
-      <div class="cta-contacts">
+      <div class="cta-contacts" data-anim="fade-up" data-delay="4">
         <div class="cta-ci"><div class="cta-lbl">Email</div><a href="mailto:hello@swytch.studio" class="cta-val">hello@swytch.studio</a></div>
         <div class="cta-ci"><div class="cta-lbl">Phone</div><a href="tel:+919821817273" class="cta-val">+91 98218 17273</a></div>
         <div class="cta-ci"><div class="cta-lbl">Office</div><a href="https://maps.app.goo.gl/FGuGPLTPmR2naPot9" target="_blank" rel="noopener" class="cta-val" style="text-decoration:none;">WeWork Oberoi Commerz II, Mumbai</a></div>
@@ -1752,26 +1691,6 @@ footer{background:var(--c-bg-2);padding:48px var(--sp) 32px;border-top:0.5px sol
 
 <script>
 /* ══════════════════════════════════════════════════════
-   SCROLL PROGRESS BAR
-══════════════════════════════════════════════════════ */
-const fill = document.getElementById('progress-bar-fill');
-window.addEventListener('scroll', () => {
-  const pct = scrollY / (document.body.scrollHeight - innerHeight) * 100;
-  fill.style.width = Math.min(pct, 100) + '%';
-}, { passive: true });
-
-/* ══════════════════════════════════════════════════════
-   CURSOR GLOW
-══════════════════════════════════════════════════════ */
-const glow = document.getElementById('cursor-glow');
-if (window.matchMedia('(pointer:fine)').matches) {
-  document.addEventListener('mousemove', e => {
-    glow.style.left = e.clientX + 'px';
-    glow.style.top  = e.clientY + 'px';
-  }, { passive: true });
-} else { glow.style.display = 'none'; }
-
-/* ══════════════════════════════════════════════════════
    INTERSECTION OBSERVER — scroll animations
 ══════════════════════════════════════════════════════ */
 const animObs = new IntersectionObserver((entries) => {
@@ -1806,6 +1725,8 @@ if (svcScroll && TOTAL_SVC > 0) {
   svcCardsOriginal.forEach(card => {
     const clone = card.cloneNode(true);
     clone.setAttribute('data-clone', 'true');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.setAttribute('tabindex', '-1');
     svcScroll.appendChild(clone);
   });
 }
@@ -1814,6 +1735,8 @@ if (svcScroll && TOTAL_SVC > 0) {
 const svcCards = svcScroll ? svcScroll.querySelectorAll('.svc-card') : [];
 let currentSvc = 0;
 let isJumping = false;
+const svcReduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SVC_GLIDE = svcReduce ? 'instant' : 'smooth';
 
 function getCardWidth() {
   if (!svcCardsOriginal[0] || !svcCardsOriginal[1]) {
@@ -1836,28 +1759,29 @@ function scrollToSvc(idx, smooth = true) {
   const svcCardsAll = svcScroll.querySelectorAll('.svc-card');
 
   if (idx < 0) {
-    // Wrap backward: instantly teleport to the last clone position, then smooth-scroll to the last original card
+    // Wrap backward: jump unseen to the clone of card 0, then smooth-scroll back to the last original card
     isJumping = true;
-    // Position at index that visually sits right after the first original card (i.e. clone of last card)
-    // Simple approach: jump to last original card without animation
     idx = TOTAL_SVC - 1;
-    svcScroll.scrollTo({ left: svcCardsOriginal[idx].offsetLeft - svcScroll.offsetLeft, behavior: 'auto' });
-    requestAnimationFrame(() => { isJumping = false; });
+    svcScroll.scrollTo({ left: svcCardsAll[TOTAL_SVC].offsetLeft - svcScroll.offsetLeft, behavior: 'instant' });
+    requestAnimationFrame(() => {
+      svcScroll.scrollTo({ left: svcCardsOriginal[TOTAL_SVC - 1].offsetLeft - svcScroll.offsetLeft, behavior: SVC_GLIDE });
+    });
+    setTimeout(() => { isJumping = false; }, 650);
   } else if (idx >= TOTAL_SVC) {
     // Wrap forward: smooth-scroll INTO the clone of card 0 (which sits at position TOTAL_SVC), then invisibly teleport back
     isJumping = true; // Prevent scroll handler teleporting mid-animation
     const cloneOfFirst = svcCardsAll[TOTAL_SVC];
     if (cloneOfFirst) {
-      svcScroll.scrollTo({ left: cloneOfFirst.offsetLeft - svcScroll.offsetLeft, behavior: 'smooth' });
+      svcScroll.scrollTo({ left: cloneOfFirst.offsetLeft - svcScroll.offsetLeft, behavior: SVC_GLIDE });
     }
     idx = 0;
     // After the smooth scroll settles, quietly teleport to real card 0
     setTimeout(() => {
-      svcScroll.scrollTo({ left: svcCardsOriginal[0].offsetLeft - svcScroll.offsetLeft, behavior: 'auto' });
+      svcScroll.scrollTo({ left: svcCardsOriginal[0].offsetLeft - svcScroll.offsetLeft, behavior: 'instant' });
       requestAnimationFrame(() => { isJumping = false; });
     }, 650);
   } else {
-    svcScroll.scrollTo({ left: svcCardsOriginal[idx].offsetLeft - svcScroll.offsetLeft, behavior: smooth ? 'smooth' : 'auto' });
+    svcScroll.scrollTo({ left: svcCardsOriginal[idx].offsetLeft - svcScroll.offsetLeft, behavior: smooth ? SVC_GLIDE : 'instant' });
   }
   currentSvc = idx;
   svcDots.forEach((d, i) => d.classList.toggle('active', i === idx));
@@ -1874,9 +1798,9 @@ if (svcScroll) svcScroll.addEventListener('scroll', () => {
   const cardW = getCardWidth();
   const totalWidth = TOTAL_SVC * cardW;
   // Seamless wrap: if scrolled past the original set into clones, teleport back
-  if (svcScroll.scrollLeft >= totalWidth) {
+  if (svcScroll.scrollLeft >= totalWidth - 10) {
     isJumping = true;
-    svcScroll.scrollTo({ left: svcScroll.scrollLeft - totalWidth, behavior: 'auto' });
+    svcScroll.scrollTo({ left: svcScroll.scrollLeft - totalWidth, behavior: 'instant' });
     requestAnimationFrame(() => { isJumping = false; });
     return;
   }
@@ -1893,7 +1817,7 @@ if (svcScroll) svcScroll.addEventListener('scroll', () => {
 
 /* ── Mobile auto-scroll marquee for services ── */
 (function() {
-  if (!svcScroll || !svcCardsOriginal.length) return;
+  if (!svcScroll || !svcCardsOriginal.length || svcReduce) return;
   let autoTimer = null;
   let paused = false;
   const CARD_INTERVAL = 3000;
@@ -1902,13 +1826,8 @@ if (svcScroll) svcScroll.addEventListener('scroll', () => {
     if (paused || window.innerWidth > 960) { autoTimer = setTimeout(autoStep, 500); return; }
     const cardW = getCardWidth();
     const nextLeft = svcScroll.scrollLeft + cardW;
-    const totalW = TOTAL_SVC * cardW;
-    // If we've scrolled past originals into clones, teleport back
-    if (nextLeft >= totalW) {
-      svcScroll.scrollTo({ left: nextLeft - totalW, behavior: 'auto' });
-    } else {
-      svcScroll.scrollTo({ left: nextLeft, behavior: 'smooth' });
-    }
+    // Past the last card this glides into the clones; the scroll handler then wraps back unseen
+    svcScroll.scrollTo({ left: nextLeft, behavior: 'smooth' });
     const idx = ((Math.round(svcScroll.scrollLeft / cardW)) % TOTAL_SVC + TOTAL_SVC) % TOTAL_SVC;
     if (idx !== currentSvc) {
       currentSvc = idx;
@@ -1921,8 +1840,82 @@ if (svcScroll) svcScroll.addEventListener('scroll', () => {
   svcScroll.addEventListener('touchend', () => { setTimeout(() => { paused = false; }, 4000); }, { passive: true });
   svcScroll.addEventListener('mouseenter', () => { paused = true; });
   svcScroll.addEventListener('mouseleave', () => { paused = false; });
+  svcScroll.addEventListener('focusin', () => { paused = true; });
+  svcScroll.addEventListener('focusout', () => { paused = false; });
 
   autoTimer = setTimeout(autoStep, CARD_INTERVAL);
+})();
+
+/* ══════════════════════════════════════════════════════
+   TESTIMONIAL SLIDER: the progress line is the timer
+══════════════════════════════════════════════════════ */
+(function() {
+  const root = document.getElementById('testSlider'), nav = document.getElementById('testNav');
+  if (!root || !nav) return;
+  const track = root.querySelector('.ts-track'), cards = track.children, bar = root.querySelector('.ts-bar'), fillEl = bar.firstElementChild;
+  const play = nav.querySelector('.ts-play');
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches || !fillEl.animate;
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const last = () => Math.max(1, Math.round((track.scrollWidth - track.clientWidth) / step()));
+  let cur = 0, idle, timer = null, off = false, hover = false, touch = false, seen = false;
+  nav.hidden = bar.hidden = false;
+
+  function go(i) {
+    const end = last();
+    if (i >= 0 && i <= end) {
+      cur = i;
+      track.scrollTo({ left: i * step(), behavior: still ? 'instant' : 'smooth' });
+      return;
+    }
+    cur = i < 0 ? end : 0; // wrap: fade out, jump, fade in
+    const jump = () => track.scrollTo({ left: cur * step(), behavior: 'instant' });
+    if (still) return jump();
+    track.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease-out', fill: 'forwards' }).onfinish = function() {
+      jump();
+      this.cancel();
+      track.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out' });
+    };
+  }
+  function sync() {
+    if (!timer) return;
+    const focus = root.querySelector(':focus-visible') || root.matches(':focus-visible') || nav.querySelector('.ts-prev:focus-visible,.ts-next:focus-visible');
+    if (off || hover || touch || !seen || focus) timer.pause(); else timer.play();
+  }
+  function move(by) {
+    go(cur + by);
+    if (timer) { timer.currentTime = 0; sync(); }
+  }
+  nav.querySelector('.ts-prev').addEventListener('click', () => move(-1));
+  nav.querySelector('.ts-next').addEventListener('click', () => move(1));
+  track.addEventListener('scroll', () => {
+    clearTimeout(idle);
+    idle = setTimeout(() => {
+      cur = Math.min(last(), Math.round(track.scrollLeft / step()));
+      if (still) fillEl.style.transform = 'scaleX(' + (cur + 1) / (last() + 1) + ')';
+    }, 140);
+  }, { passive: true });
+
+  if (still) { // no autoplay: the line shows the position instead
+    play.hidden = true;
+    play.style.display = 'none';
+    fillEl.style.transform = 'scaleX(' + 1 / (last() + 1) + ')';
+    return;
+  }
+  timer = fillEl.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 6000 });
+  timer.pause();
+  timer.onfinish = () => { go(cur + 1); timer.currentTime = 0; sync(); };
+  play.addEventListener('click', () => {
+    off = !off;
+    play.classList.toggle('is-off', off);
+    play.setAttribute('aria-label', off ? 'Play testimonials' : 'Pause testimonials');
+    sync();
+  });
+  root.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; sync(); } });
+  root.addEventListener('pointerleave', () => { hover = false; sync(); });
+  root.addEventListener('touchstart', () => { touch = true; sync(); }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(t => root.addEventListener(t, () => { touch = false; timer.currentTime = 0; sync(); }, { passive: true }));
+  [root, nav].forEach(n => ['focusin', 'focusout'].forEach(t => n.addEventListener(t, () => requestAnimationFrame(sync))));
+  new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold: .4 }).observe(root);
 })();
 
 /* ══════════════════════════════════════════════════════
@@ -1964,39 +1957,19 @@ const cntObs = new IntersectionObserver((entries) => {
 document.querySelectorAll('[data-count]').forEach(el => cntObs.observe(el));
 
 /* ══════════════════════════════════════════════════════
-   HOVER PARALLAX on hero rings
+   HERO GLOW leans to the cursor (desktop)
 ══════════════════════════════════════════════════════ */
 const hero = document.getElementById('hero');
-const rings = hero ? hero.querySelectorAll('.hero-ring') : [];
-hero && hero.addEventListener('mousemove', e => {
-  const rx = (e.clientX / innerWidth  - 0.5) * 12;
-  const ry = (e.clientY / innerHeight - 0.5) * 12;
-  rings.forEach((r, i) => {
-    r.style.transform = `translate(calc(-50% + ${rx*(i+1)*.5}px), calc(-50% + ${ry*(i+1)*.5}px))`;
-  });
-}, { passive: true });
+const heroGlow = hero && hero.querySelector('.hero-glow');
+if (heroGlow && matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
+  hero.addEventListener('pointermove', e => {
+    heroGlow.style.setProperty('--gx', ((e.clientX / innerWidth - .5) * 160).toFixed(0) + 'px');
+    heroGlow.style.setProperty('--gy', ((e.clientY / innerHeight - .5) * 110).toFixed(0) + 'px');
+  }, { passive: true });
+}
 </script>
 
-<!-- ════════════════════════════════════════════
-     FLOATING DOCK
-════════════════════════════════════════════ -->
-<div class="floating-dock" id="floatingDock">
-  <span class="fd-brand">
-    <img src="Swytch%20official%20logo-02%201.png" alt="Swytch" width="16" height="16">
-    <span class="fd-brand-text">Swytch Studio</span>
-  </span>
-  <a href="swytch-contact-typeform" class="fd-cta" aria-label="Contact us">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-    <span>Contact us</span>
-  </a>
-  <a href="https://api.whatsapp.com/send/?phone=%2B919821817273" class="fd-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.87 11.87 0 0 0 12.06 0C5.5 0 .17 5.34.17 11.9c0 2.1.55 4.14 1.6 5.94L0 24l6.32-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.44-8.42zM12.06 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c-.01 5.45-4.44 9.88-9.9 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48a9 9 0 0 1-1.66-2.07c-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.49 1.7.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
-    <span>WhatsApp</span>
-  </a>
-  <button class="fd-close" aria-label="Close" type="button">×</button>
-</div>
 <script>(function(){var m=document.getElementById('logo-marquee');if(!m)return;m.addEventListener('touchstart',function(){m.classList.add('paused');},{passive:true});m.addEventListener('touchend',function(){m.classList.remove('paused');});m.addEventListener('touchcancel',function(){m.classList.remove('paused');});})();</script>
-<script>(function(){var d=document.getElementById('floatingDock');if(!d)return;var c=d.querySelector('.fd-close');if(c)c.addEventListener('click',function(){d.style.display='none';});})();</script>
 <script>(function(){var b=document.querySelector('#site-nav .sn-burger');if(!b)return;var u=document.querySelector('#site-nav ul');function close(){b.classList.remove('open');u.classList.remove('open');b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();var o=!b.classList.contains('open');b.classList.toggle('open',o);u.classList.toggle('open',o);b.setAttribute('aria-expanded',o);});u.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});document.addEventListener('click',function(e){if(u.classList.contains('open')&&!u.contains(e.target)&&e.target!==b)close();});})();</script>
 </body>
 </html>
