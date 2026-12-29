@@ -2,7 +2,26 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/components-showcase", "destination": "/services", "permanent": true },
-    { "source": "/tools", "destination": "/skunomics", "permanent": true }
+    {
+      "source": "/components-showcase",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "destination": "/skunomics",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }
