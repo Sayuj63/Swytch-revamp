@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Get in touch with Swytch Studio — tell us about your brand and what you need in branding, marketing, websites, AI or content, and our Mumbai team gets back within a day.">
+<meta name="description" content="Get in touch with Swytch Studio: tell us about your brand and what you need in branding, marketing, websites, AI or content, and our Mumbai team gets back within a day.">
 <!-- Open Graph -->
 <meta property="og:site_name" content="Swytch Studio">
 <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="Swytch Studio: Creative | AI | Marketing | Tech">
 <meta name="twitter:description" content="Mumbai-based creative, AI and marketing studio helping fashion, D2C and retail brands scale through branding, Shopify, content and technology.">
 <meta name="twitter:image" content="https://www.swytch.studio/Swytch%20official%20logo-02%201.png">
-<title>Get in Touch — Swytch Studio</title>
+<title>Get in Touch | Swytch Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -281,7 +281,7 @@
         <button class="chip" data-value="Not sure yet">Not sure yet</button>
       </div>
       <div class="not-sure-input" id="not-sure-wrap">
-        <textarea class="text-input" id="q-not-sure" placeholder="Describe what you're trying to solve — we'll figure out the fit."></textarea>
+        <textarea class="text-input" id="q-not-sure" placeholder="Describe what you're trying to solve and we'll figure out the fit."></textarea>
       </div>
       <div class="nav-row">
         <button class="btn-back" onclick="back(3)">Back</button>
@@ -510,13 +510,13 @@
 
   function buildReview(){
     const rows = [
-      {label:'Name', value: document.getElementById('q-name').value || '—'},
-      {label:'Brand', value: document.getElementById('q-brand').value || '—'},
-      {label:'Looking for', value: data.need.join(', ') || '—'},
-      {label:'Budget', value: data.budget || '—'},
-      {label:'Details', value: document.getElementById('q-details').value || '—'},
-      {label:'Email', value: document.getElementById('q-email').value || '—'},
-      {label:'Phone', value: document.getElementById('q-phone').value || '—'},
+      {label:'Name', value: document.getElementById('q-name').value || '-'},
+      {label:'Brand', value: document.getElementById('q-brand').value || '-'},
+      {label:'Looking for', value: data.need.join(', ') || '-'},
+      {label:'Budget', value: data.budget || '-'},
+      {label:'Details', value: document.getElementById('q-details').value || '-'},
+      {label:'Email', value: document.getElementById('q-email').value || '-'},
+      {label:'Phone', value: document.getElementById('q-phone').value || '-'},
     ];
     document.getElementById('reviewList').innerHTML = rows.map(r=>
       `<div class="review-row"><span class="label">${r.label}</span><span class="value">${r.value}</span></div>`
